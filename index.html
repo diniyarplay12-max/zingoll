@@ -3,6 +3,7 @@
 <head>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#161324" />
 <title>Zingoll Music</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -11,22 +12,42 @@
 :root {
   --spring: cubic-bezier(0.34, 1.56, 0.64, 1);
   --ease: cubic-bezier(0.4, 0, 0.2, 1);
-  --bg-0: #161324; --bg-1: #1B1830; --bg-2: #211D35; --bg-3: #2A2542; --bg-4: #342E52;
-  --accent-1: #8B5CF6; --accent-2: #A78BFA; --accent-3: #C4B5FD; --accent-soft: rgba(139, 92, 246, 0.14);
-  --text: #F8FAFC; --text-dim: #CBD5E1; --text-mute: #94A3B8;
-  --border: rgba(255, 255, 255, 0.08); --border-hi: rgba(255, 255, 255, 0.16);
-  --shadow-sm: 0 2px 8px rgba(0,0,0,0.18); --shadow-md: 0 8px 24px rgba(0,0,0,0.25); --shadow-lg: 0 16px 48px rgba(0,0,0,0.35);
-  --glass: rgba(33,29,53,0.72); --glass-2: rgba(42,37,66,0.82);
-  --radius-sm: 10px; --radius-md: 14px; --radius-lg: 20px; --radius-xl: 28px;
+
+  --bg-0: #161324;
+  --bg-1: #1A1729;
+  --bg-2: #1E1B2E;
+  --bg-3: #252138;
+  --bg-4: #2E2946;
+
+  --accent-1: #8B5CF6;
+  --accent-2: #A78BFA;
+  --accent-3: #C4B5FD;
+  --accent-soft: rgba(139, 92, 246, 0.14);
+
+  --text: #F8FAFC;
+  --text-dim: #CBD5E1;
+  --text-mute: #94A3B8;
+
+  --border: rgba(255, 255, 255, 0.07);
+  --border-hi: rgba(255, 255, 255, 0.14);
+
+  --shadow-sm: 0 2px 6px rgba(0, 0, 0, 0.22);
+  --shadow-md: 0 6px 18px rgba(0, 0, 0, 0.28);
+
+  --r-sm: 10px;
+  --r-md: 14px;
+  --r-lg: 18px;
+  --r-xl: 24px;
 }
+
 [data-theme="lavender"] {
   --bg-0: #F5F3FF; --bg-1: #EEEBFB; --bg-2: #FFFFFF; --bg-3: #F7F5FE; --bg-4: #E9E4FB;
   --accent-1: #7C3AED; --accent-2: #8B5CF6; --accent-3: #A78BFA; --accent-soft: rgba(124,58,237,0.10);
   --text: #1E1B2E; --text-dim: #4B4568; --text-mute: #6B6588;
   --border: rgba(30,27,46,0.10); --border-hi: rgba(30,27,46,0.18);
-  --shadow-sm: 0 2px 8px rgba(60,40,120,0.08); --shadow-md: 0 8px 24px rgba(60,40,120,0.10); --shadow-lg: 0 16px 48px rgba(60,40,120,0.14);
-  --glass: rgba(255,255,255,0.78); --glass-2: rgba(255,255,255,0.92);
+  --shadow-sm: 0 2px 6px rgba(60,40,120,0.08); --shadow-md: 0 6px 18px rgba(60,40,120,0.12);
 }
+
 [data-theme="emerald"] {
   --bg-0: #0E1A16; --bg-1: #12201B; --bg-2: #16261F; --bg-3: #1C3028; --bg-4: #223A30;
   --accent-1: #10B981; --accent-2: #34D399; --accent-3: #6EE7B7; --accent-soft: rgba(16,185,129,0.14);
@@ -35,90 +56,120 @@
   --bg-0: #1A1014; --bg-1: #211418; --bg-2: #2A1A20; --bg-3: #342028; --bg-4: #3F2832;
   --accent-1: #E11D48; --accent-2: #FB7185; --accent-3: #FDA4AF; --accent-soft: rgba(225,29,72,0.14);
 }
+
 * { -webkit-tap-highlight-color: transparent; box-sizing: border-box; }
 html, body { height: 100%; margin: 0; }
 body {
   background: var(--bg-0);
   font-family: 'Manrope', -apple-system, BlinkMacSystemFont, system-ui, sans-serif;
-  color: var(--text); -webkit-font-smoothing: antialiased; letter-spacing: -0.01em;
-  overflow: hidden; transition: background 0.4s var(--ease), color 0.4s var(--ease);
+  color: var(--text);
+  -webkit-font-smoothing: antialiased;
+  letter-spacing: -0.01em;
+  overflow: hidden;
+  transition: background 0.3s var(--ease), color 0.3s var(--ease);
 }
+
+/* Лёгкий статичный фон — БЕЗ filter: blur */
 body::before {
-  content: ''; position: fixed; inset: 0; z-index: 0; pointer-events: none;
+  content: '';
+  position: fixed; inset: 0; z-index: 0; pointer-events: none;
   background:
-    radial-gradient(1200px 600px at 20% -10%, rgba(139,92,246,0.10), transparent 60%),
-    radial-gradient(900px 500px at 100% 0%, rgba(167,139,250,0.07), transparent 60%);
+    radial-gradient(800px 400px at 15% -10%, rgba(139, 92, 246, 0.12), transparent 65%),
+    radial-gradient(600px 350px at 100% 0%, rgba(167, 139, 250, 0.08), transparent 65%);
 }
+[data-theme="lavender"] body::before {
+  background:
+    radial-gradient(800px 400px at 15% -10%, rgba(124, 58, 237, 0.07), transparent 65%),
+    radial-gradient(600px 350px at 100% 0%, rgba(167, 139, 250, 0.05), transparent 65%);
+}
+
 .hidden { display: none !important; }
 .icon { width: 20px; height: 20px; flex-shrink: 0; display: inline-block; vertical-align: middle; }
 .icon-sm { width: 16px; height: 16px; }
 .icon-lg { width: 24px; height: 24px; }
 button { font-family: inherit; }
 
-/* AUTH */
+/* ============================================================
+   AUTH — SPLIT SCREEN
+   ============================================================ */
 #authScreen { position: fixed; inset: 0; z-index: 50; display: flex; background: var(--bg-0); }
 .auth-brand {
   flex: 0 0 55%; position: relative; overflow: hidden;
   display: flex; flex-direction: column; justify-content: space-between;
-  padding: 48px; background: linear-gradient(135deg, #1B1830 0%, #2A2542 45%, #3D2F6B 100%);
+  padding: 48px;
+  background: linear-gradient(135deg, #1B1830 0%, #2A2542 45%, #3D2F6B 100%);
 }
 [data-theme="lavender"] .auth-brand { background: linear-gradient(135deg, #EDE9FE 0%, #DDD6FE 45%, #C4B5FD 100%); }
-.auth-brand::before {
-  content: ''; position: absolute; inset: -20%; pointer-events: none;
-  background:
-    radial-gradient(circle at 30% 30%, rgba(139,92,246,0.45), transparent 50%),
-    radial-gradient(circle at 70% 70%, rgba(167,139,250,0.35), transparent 50%);
-  animation: brandDrift 18s ease-in-out infinite alternate; filter: blur(40px);
-}
-@keyframes brandDrift { 0% { transform: translate(0,0) scale(1); } 100% { transform: translate(4%,-4%) scale(1.1); } }
 .auth-brand-content { position: relative; z-index: 2; }
 .auth-brand-logo { display: flex; align-items: center; gap: 12px; font-family: 'Inter', sans-serif; font-weight: 900; font-size: 22px; letter-spacing: -0.03em; }
-.logo-mark { width: 40px; height: 40px; border-radius: 10px; background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-md); }
+.logo-mark {
+  width: 40px; height: 40px; border-radius: 10px;
+  background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: var(--shadow-md);
+}
 .logo-mark .icon { color: #fff; }
-.auth-brand-headline { font-family: 'Inter', sans-serif; font-size: clamp(32px, 4.2vw, 56px); font-weight: 900; line-height: 1.05; letter-spacing: -0.04em; margin: 0 0 16px; max-width: 560px; }
+.auth-brand-headline {
+  font-family: 'Inter', sans-serif;
+  font-size: clamp(32px, 4.2vw, 56px);
+  font-weight: 900; line-height: 1.05; letter-spacing: -0.04em;
+  margin: 0 0 16px; max-width: 560px;
+}
 .auth-brand-sub { font-size: 16px; line-height: 1.55; color: var(--text-dim); max-width: 460px; }
 .auth-brand-wave { position: relative; z-index: 2; display: flex; align-items: flex-end; gap: 6px; height: 80px; }
-.auth-brand-wave span { flex: 1; max-width: 8px; border-radius: 4px; background: linear-gradient(180deg, var(--accent-2), var(--accent-1)); opacity: 0.8; animation: waveBar 1.6s ease-in-out infinite; }
-.auth-brand-wave span:nth-child(1) { animation-delay: 0s; }
-.auth-brand-wave span:nth-child(2) { animation-delay: 0.15s; }
-.auth-brand-wave span:nth-child(3) { animation-delay: 0.3s; }
-.auth-brand-wave span:nth-child(4) { animation-delay: 0.45s; }
-.auth-brand-wave span:nth-child(5) { animation-delay: 0.6s; }
-.auth-brand-wave span:nth-child(6) { animation-delay: 0.75s; }
-.auth-brand-wave span:nth-child(7) { animation-delay: 0.9s; }
-.auth-brand-wave span:nth-child(8) { animation-delay: 1.05s; }
-.auth-brand-wave span:nth-child(9) { animation-delay: 1.2s; }
-.auth-brand-wave span:nth-child(10) { animation-delay: 1.35s; }
-.auth-brand-wave span:nth-child(11) { animation-delay: 1.5s; }
-.auth-brand-wave span:nth-child(12) { animation-delay: 1.65s; }
-@keyframes waveBar { 0%, 100% { height: 20%; opacity: 0.5; } 50% { height: 100%; opacity: 1; } }
-.auth-panel { flex: 0 0 45%; display: flex; flex-direction: column; justify-content: center; padding: 48px clamp(28px, 5vw, 72px); background: var(--bg-0); overflow-y: auto; }
+.auth-brand-wave span { flex: 1; max-width: 8px; border-radius: 4px; background: linear-gradient(180deg, var(--accent-2), var(--accent-1)); opacity: 0.8; }
+.auth-brand-wave span:nth-child(odd) { height: 40%; }
+.auth-brand-wave span:nth-child(3n) { height: 75%; }
+.auth-brand-wave span:nth-child(4n) { height: 100%; }
+.auth-brand-wave span:nth-child(5n) { height: 25%; }
+
+.auth-panel {
+  flex: 0 0 45%; display: flex; flex-direction: column; justify-content: center;
+  padding: 48px clamp(28px, 5vw, 72px); background: var(--bg-0); overflow-y: auto;
+}
 .auth-panel-inner { width: 100%; max-width: 400px; margin: 0 auto; }
 .auth-panel-logo { display: none; align-items: center; gap: 10px; font-family: 'Inter', sans-serif; font-weight: 900; font-size: 18px; margin-bottom: 28px; }
 .auth-title { font-family: 'Inter', sans-serif; font-size: 28px; font-weight: 900; letter-spacing: -0.03em; margin: 0 0 6px; }
 .auth-subtitle { font-size: 14px; color: var(--text-dim); margin: 0 0 24px; }
 .auth-tabs { display: flex; gap: 4px; background: var(--bg-2); border: 1px solid var(--border); border-radius: 999px; padding: 4px; margin-bottom: 24px; }
 .auth-tab { flex: 1; padding: 10px 12px; border-radius: 999px; background: transparent; border: none; cursor: pointer; font-size: 13px; font-weight: 700; color: var(--text-dim); transition: all 0.2s var(--ease); }
-.auth-tab.active { background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); color: #fff; box-shadow: var(--shadow-sm); }
+.auth-tab.active { background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); color: #fff; }
 .auth-form { display: flex; flex-direction: column; gap: 14px; }
 .auth-field { position: relative; }
 .auth-field-label { display: block; font-size: 11px; font-weight: 700; color: var(--text-mute); margin-bottom: 6px; letter-spacing: 0.06em; text-transform: uppercase; }
-.auth-input { width: 100%; height: 48px; background: var(--bg-2); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 0 16px; font-size: 15px; color: var(--text); outline: none; font-family: inherit; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+.auth-input {
+  width: 100%; height: 48px; background: var(--bg-2);
+  border: 1px solid var(--border); border-radius: var(--r-md);
+  padding: 0 16px; font-size: 15px; color: var(--text);
+  outline: none; font-family: inherit;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
 .auth-input:focus { border-color: var(--accent-2); box-shadow: 0 0 0 3px var(--accent-soft); }
 .auth-input::placeholder { color: var(--text-mute); opacity: 0.7; }
 .auth-input.has-icon { padding-right: 48px; }
-.auth-pass-toggle { position: absolute; right: 8px; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; border-radius: 10px; background: transparent; border: none; color: var(--text-mute); cursor: pointer; display: flex; align-items: center; justify-content: center; }
-.auth-pass-toggle:hover { color: var(--text); background: var(--bg-3); }
-.auth-error { font-size: 12px; color: #FCA5A5; background: rgba(239,68,68,0.10); border: 1px solid rgba(239,68,68,0.25); border-radius: var(--radius-sm); padding: 10px 14px; display: none; }
+.auth-pass-toggle {
+  position: absolute; right: 8px; top: 50%; transform: translateY(-50%);
+  width: 36px; height: 36px; border-radius: 10px;
+  background: transparent; border: none; color: var(--text-mute);
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+}
+.auth-error { font-size: 12px; color: #FCA5A5; background: rgba(239,68,68,0.10); border: 1px solid rgba(239,68,68,0.25); border-radius: var(--r-sm); padding: 10px 14px; display: none; }
 .auth-error.show { display: block; }
-.auth-submit { width: 100%; height: 48px; border-radius: var(--radius-md); background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); color: #fff; font-size: 15px; font-weight: 800; border: none; cursor: pointer; transition: filter 0.15s ease, transform 0.12s var(--spring); margin-top: 4px; box-shadow: var(--shadow-sm); }
-.auth-submit:hover { filter: brightness(1.08); }
+.auth-submit {
+  width: 100%; height: 48px; border-radius: var(--r-md);
+  background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+  color: #fff; font-size: 15px; font-weight: 800;
+  border: none; cursor: pointer; margin-top: 4px;
+}
 .auth-submit:active { transform: scale(0.98); }
-.auth-submit:disabled { opacity: 0.5; cursor: not-allowed; }
 .auth-divider { display: flex; align-items: center; gap: 12px; margin: 20px 0 16px; font-size: 11px; font-weight: 700; color: var(--text-mute); text-transform: uppercase; letter-spacing: 0.1em; }
 .auth-divider::before, .auth-divider::after { content: ''; flex: 1; height: 1px; background: var(--border); }
-.auth-guest { width: 100%; height: 48px; border-radius: var(--radius-md); background: var(--bg-2); border: 1px solid var(--border); color: var(--text); font-size: 14px; font-weight: 600; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: background 0.15s ease, transform 0.12s var(--spring); }
-.auth-guest:hover { background: var(--bg-3); }
+.auth-guest {
+  width: 100%; height: 48px; border-radius: var(--r-md);
+  background: var(--bg-2); border: 1px solid var(--border);
+  color: var(--text); font-size: 14px; font-weight: 600;
+  cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px;
+}
 .auth-guest:active { transform: scale(0.98); }
 .auth-guest .icon { color: var(--text-mute); }
 @media (max-width: 900px) {
@@ -128,393 +179,855 @@ button { font-family: inherit; }
   .auth-panel-logo { display: flex; }
 }
 
-/* APP */
-#appShell { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; opacity: 0; transition: opacity 0.3s ease; }
+/* ============================================================
+   APP SHELL
+   ============================================================ */
+#appShell { position: fixed; inset: 0; z-index: 10; display: flex; flex-direction: column; opacity: 0; transition: opacity 0.2s ease; }
 #appShell.visible { opacity: 1; }
-.app-header { padding: 12px 20px; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; flex-shrink: 0; position: relative; z-index: 15; }
-.header-left { display: flex; align-items: center; gap: 10px; }
-.header-right { display: flex; align-items: center; gap: 8px; justify-content: flex-end; }
-.app-logo { display: flex; align-items: center; gap: 10px; font-family: 'Inter', sans-serif; font-weight: 900; font-size: 17px; letter-spacing: -0.03em; user-select: none; white-space: nowrap; }
-.app-logo .logo-mark { width: 34px; height: 34px; border-radius: 10px; }
-.app-logo .logo-mark .icon { width: 18px; height: 18px; }
+
+.app-header {
+  padding: 10px 16px;
+  display: grid; grid-template-columns: 1fr auto 1fr;
+  align-items: center; gap: 8px;
+  flex-shrink: 0; position: relative; z-index: 15;
+}
+.header-left { display: flex; align-items: center; gap: 8px; }
+.header-right { display: flex; align-items: center; gap: 6px; justify-content: flex-end; }
+.app-logo {
+  display: flex; align-items: center; gap: 8px;
+  font-family: 'Inter', sans-serif; font-weight: 900; font-size: 16px;
+  letter-spacing: -0.03em; user-select: none; white-space: nowrap;
+}
+.app-logo .logo-mark { width: 30px; height: 30px; border-radius: 8px; }
+.app-logo .logo-mark .icon { width: 16px; height: 16px; }
 .brand-text { background: linear-gradient(135deg, var(--accent-2), var(--accent-3)); -webkit-background-clip: text; background-clip: text; color: transparent; }
-.profile-btn { width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); display: flex; align-items: center; justify-content: center; cursor: pointer; color: #fff; overflow: hidden; font-weight: 800; font-size: 14px; border: 1px solid var(--border-hi); transition: transform 0.15s var(--spring), filter 0.15s ease; flex-shrink: 0; }
-.profile-btn:hover { filter: brightness(1.08); }
+
+.profile-btn {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; color: #fff; overflow: hidden;
+  font-weight: 800; font-size: 13px;
+  border: 1px solid var(--border-hi); flex-shrink: 0;
+}
 .profile-btn:active { transform: scale(0.92); }
-.icon-btn { width: 38px; height: 38px; border-radius: 50%; background: var(--bg-2); border: 1px solid var(--border); display: flex; align-items: center; justify-content: center; cursor: pointer; color: var(--text); font-size: 18px; transition: background 0.15s ease, transform 0.15s var(--spring); flex-shrink: 0; }
-.icon-btn:hover { background: var(--bg-3); }
+
+.icon-btn {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: var(--bg-2); border: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; color: var(--text); font-size: 16px;
+  flex-shrink: 0;
+}
 .icon-btn:active { transform: scale(0.9); }
 .icon-btn.active { background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); color: #fff; border-color: transparent; }
-.admin-btn { background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); color: #fff; font-weight: 700; padding: 8px 14px; border-radius: 999px; font-size: 12px; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; border: none; transition: transform 0.12s var(--spring), filter 0.15s ease; white-space: nowrap; }
-.admin-btn:hover { filter: brightness(1.08); }
-.admin-btn:active { transform: scale(0.95); }
-.app-scroll { flex: 1; overflow-y: auto; padding: 8px 20px 340px; position: relative; z-index: 5; scroll-behavior: smooth; }
-.app-scroll::-webkit-scrollbar { width: 6px; }
-.app-scroll::-webkit-scrollbar-thumb { background: var(--bg-4); border-radius: 999px; }
-.section-title { font-family: 'Inter', sans-serif; font-size: 18px; font-weight: 800; color: var(--text); margin: 24px 0 14px; display: flex; align-items: center; gap: 8px; letter-spacing: -0.02em; }
-.section-title .icon { color: var(--accent-2); }
 
-/* HOME */
-.home-greeting { padding: 16px 0 8px; }
-.home-greeting h1 { font-family: 'Inter', sans-serif; font-size: clamp(24px, 3vw, 32px); font-weight: 900; letter-spacing: -0.03em; margin: 0 0 4px; }
-.home-greeting p { font-size: 14px; color: var(--text-dim); margin: 0; }
-.collections-row { display: flex; gap: 12px; overflow-x: auto; padding-bottom: 8px; margin-bottom: 8px; scrollbar-width: none; }
+.admin-btn {
+  background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+  color: #fff; font-weight: 700;
+  padding: 7px 12px; border-radius: 999px; font-size: 12px;
+  cursor: pointer; display: inline-flex; align-items: center; gap: 4px;
+  border: none; white-space: nowrap;
+}
+.admin-btn:active { transform: scale(0.95); }
+
+/* ============================================================
+   SCROLL AREA — contain: content для списков
+   ============================================================ */
+.app-scroll {
+  flex: 1; overflow-y: auto;
+  padding: 4px 16px 300px;
+  position: relative; z-index: 5;
+  -webkit-overflow-scrolling: touch;
+}
+.app-scroll::-webkit-scrollbar { width: 0; }
+
+/* ============================================================
+   SECTION TITLES
+   ============================================================ */
+.section-title {
+  font-family: 'Inter', sans-serif;
+  font-size: 17px; font-weight: 800;
+  color: var(--text); margin: 20px 0 12px;
+  display: flex; align-items: center; gap: 8px;
+  letter-spacing: -0.02em;
+}
+.section-title .icon { color: var(--accent-2); width: 18px; height: 18px; }
+
+/* ============================================================
+   HOME
+   ============================================================ */
+.home-greeting { padding: 8px 0 4px; }
+.home-greeting h1 { font-family: 'Inter', sans-serif; font-size: clamp(22px, 2.8vw, 28px); font-weight: 900; letter-spacing: -0.03em; margin: 0 0 2px; }
+.home-greeting p { font-size: 13px; color: var(--text-dim); margin: 0; }
+
+/* Быстрые карточки — компактные */
+.quick-row {
+  display: grid; grid-template-columns: repeat(3, 1fr);
+  gap: 8px; margin-bottom: 8px;
+}
+.quick-card {
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 12px 10px;
+  display: flex; flex-direction: column; align-items: flex-start; gap: 8px;
+  cursor: pointer;
+  contain: content;
+}
+.quick-card:active { transform: scale(0.97); background: var(--bg-3); }
+.quick-card-icon {
+  width: 36px; height: 36px; border-radius: 10px;
+  background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+  display: flex; align-items: center; justify-content: center;
+  color: #fff;
+}
+.quick-card-icon .icon { width: 18px; height: 18px; }
+.quick-card-label { font-size: 12px; font-weight: 800; color: var(--text); }
+.quick-card-count { font-size: 10px; color: var(--text-mute); }
+
+/* Горизонтальная карусель */
+.collections-row {
+  display: flex; gap: 10px; overflow-x: auto;
+  padding-bottom: 6px; margin-bottom: 4px;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
 .collections-row::-webkit-scrollbar { display: none; }
-.collection-card { flex-shrink: 0; min-width: 200px; background: var(--bg-2); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 12px; display: flex; align-items: center; gap: 12px; cursor: pointer; transition: transform 0.2s var(--spring), border-color 0.2s ease, background 0.2s ease; }
-.collection-card:hover { border-color: var(--border-hi); transform: translateY(-2px); background: var(--bg-3); }
-.collection-card:active { transform: scale(0.98); }
-.collection-cover { width: 52px; height: 52px; border-radius: 12px; flex-shrink: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); color: #fff; }
+.collection-card {
+  flex-shrink: 0; min-width: 170px;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 10px;
+  display: flex; align-items: center; gap: 10px;
+  cursor: pointer;
+  contain: content;
+}
+.collection-card:active { transform: scale(0.98); background: var(--bg-3); }
+.collection-cover {
+  width: 48px; height: 48px; border-radius: 12px;
+  flex-shrink: 0; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+  color: #fff;
+}
 .collection-cover img { width: 100%; height: 100%; object-fit: cover; }
 .collection-info { min-width: 0; flex: 1; }
-.collection-name { font-size: 14px; font-weight: 800; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.collection-name { font-size: 13px; font-weight: 800; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .collection-count { font-size: 11px; color: var(--text-mute); margin-top: 2px; }
 
-/* TRACK LIST */
-.track-list { display: flex; flex-direction: column; gap: 2px; }
-.track-item { display: flex; align-items: center; gap: 12px; padding: 8px 10px; border-radius: var(--radius-md); cursor: pointer; transition: background 0.15s ease, transform 0.15s var(--spring); position: relative; }
-.track-item:hover { background: var(--bg-2); }
-.track-item:active { transform: scale(0.99); }
-.track-item.active { background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--border-hi); }
-.track-item .idx { width: 22px; text-align: center; font-size: 12px; font-weight: 700; color: var(--text-mute); flex-shrink: 0; }
-.track-item.active .idx { color: var(--accent-2); }
-.track-cover { width: 46px; height: 46px; border-radius: 12px; flex-shrink: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; position: relative; color: #fff; box-shadow: var(--shadow-sm); }
+/* ============================================================
+   TRACK LIST — 64px строки, 48x48 обложка
+   ============================================================ */
+.track-list { display: flex; flex-direction: column; gap: 2px; contain: content; }
+.track-item {
+  display: flex; align-items: center; gap: 12px;
+  padding: 8px 8px;
+  min-height: 64px;
+  border-radius: var(--r-md);
+  cursor: pointer;
+  contain: content;
+  position: relative;
+}
+.track-item:active { background: var(--bg-2); }
+.track-item.active { background: var(--accent-soft); }
+.track-item.active .track-title { color: var(--accent-2); }
+
+.track-cover {
+  width: 48px; height: 48px; border-radius: 12px;
+  flex-shrink: 0; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff;
+}
 .track-cover img { width: 100%; height: 100%; object-fit: cover; }
 .cover-grad-0 { background: linear-gradient(135deg, #8B5CF6, #EC4899); }
 .cover-grad-1 { background: linear-gradient(135deg, #06B6D4, #8B5CF6); }
 .cover-grad-2 { background: linear-gradient(135deg, #F59E0B, #EF4444); }
 .cover-grad-3 { background: linear-gradient(135deg, #10B981, #06B6D4); }
 .cover-grad-4 { background: linear-gradient(135deg, #EC4899, #F97316); }
+
 .track-meta { flex: 1; min-width: 0; }
-.track-title { font-size: 14px; font-weight: 700; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; display: flex; align-items: center; gap: 6px; }
-.track-artist { font-size: 12px; color: var(--text-mute); margin-top: 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.kind-badge { font-size: 9px; font-weight: 800; letter-spacing: 0.06em; padding: 2px 6px; border-radius: 4px; background: var(--accent-soft); color: var(--accent-2); text-transform: uppercase; flex-shrink: 0; }
-.track-actions { display: flex; align-items: center; gap: 2px; flex-shrink: 0; }
-.track-actions button { background: none; border: none; color: var(--text-mute); cursor: pointer; padding: 6px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: background 0.15s ease, color 0.15s ease, transform 0.12s var(--spring); }
-.track-actions button:hover { background: var(--bg-3); color: var(--text); }
+.track-title {
+  font-size: 14px; font-weight: 700; color: var(--text);
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  display: flex; align-items: center; gap: 6px;
+}
+.track-artist {
+  font-size: 12px; color: var(--text-mute); margin-top: 2px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.kind-badge {
+  font-size: 9px; font-weight: 800; letter-spacing: 0.06em;
+  padding: 2px 6px; border-radius: 4px;
+  background: var(--accent-soft); color: var(--accent-2);
+  text-transform: uppercase; flex-shrink: 0;
+}
+.track-actions { display: flex; align-items: center; gap: 0; flex-shrink: 0; }
+.track-actions button {
+  background: none; border: none; color: var(--text-mute);
+  cursor: pointer; padding: 8px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+}
 .track-actions button:active { transform: scale(0.88); }
 .track-actions .fav-btn.active { color: #F43F5E; }
 .track-actions .play-btn { color: var(--accent-2); }
 .track-actions .delete-btn { color: #EF4444; }
-.track-actions .addpl-btn { color: var(--accent-2); }
-.empty-state { text-align: center; padding: 36px 16px; color: var(--text-mute); font-size: 13px; line-height: 1.6; }
 
-/* SEARCH */
-.search-box { position: relative; margin-bottom: 16px; }
+.empty-state {
+  text-align: center; padding: 32px 16px;
+  color: var(--text-mute); font-size: 13px; line-height: 1.6;
+}
+
+/* ============================================================
+   SEARCH
+   ============================================================ */
+.search-box { position: relative; margin-bottom: 14px; }
 .search-box .icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); color: var(--text-mute); }
-.search-box input { width: 100%; height: 48px; background: var(--bg-2); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 0 16px 0 44px; font-size: 15px; color: var(--text); outline: none; font-family: inherit; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
-.search-box input:focus { border-color: var(--accent-2); box-shadow: 0 0 0 3px var(--accent-soft); }
+.search-box input {
+  width: 100%; height: 44px; background: var(--bg-2);
+  border: 1px solid var(--border); border-radius: var(--r-md);
+  padding: 0 16px 0 42px; font-size: 14px; color: var(--text);
+  outline: none; font-family: inherit;
+}
+.search-box input:focus { border-color: var(--accent-2); }
 .search-box input::placeholder { color: var(--text-mute); opacity: 0.7; }
-.genre-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin-bottom: 16px; }
-.genre-tile { padding: 16px; border-radius: var(--radius-lg); border: 1px solid var(--border); background: var(--bg-2); cursor: pointer; text-align: left; display: flex; align-items: center; gap: 10px; font-size: 14px; font-weight: 700; color: var(--text); transition: all 0.15s ease, transform 0.15s var(--spring); }
-.genre-tile:hover { background: var(--bg-3); border-color: var(--border-hi); }
-.genre-tile:active { transform: scale(0.97); }
+
+.genre-grid {
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 8px; margin-bottom: 14px;
+}
+.genre-tile {
+  padding: 14px 12px; border-radius: var(--r-lg);
+  border: 1px solid var(--border); background: var(--bg-2);
+  cursor: pointer; text-align: left;
+  display: flex; align-items: center; gap: 8px;
+  font-size: 13px; font-weight: 700; color: var(--text);
+  contain: content;
+}
+.genre-tile:active { transform: scale(0.97); background: var(--bg-3); }
 .genre-tile.active { background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); color: #fff; border-color: transparent; }
-.genre-tile .icon { color: var(--accent-2); }
+.genre-tile .icon { color: var(--accent-2); width: 18px; height: 18px; }
 .genre-tile.active .icon { color: #fff; }
 
-/* WAVE VIEW */
-#viewWave { display: flex; flex-direction: column; align-items: center; padding: 20px 0 40px; gap: 20px; }
-.wave-intro { text-align: center; max-width: 480px; }
-.wave-intro h2 { font-family: 'Inter', sans-serif; font-size: clamp(24px, 3vw, 32px); font-weight: 900; letter-spacing: -0.03em; margin: 0 0 8px; }
-.wave-intro p { font-size: 14px; color: var(--text-dim); margin: 0; }
-.wave-launch { position: relative; width: 260px; height: 260px; display: flex; align-items: center; justify-content: center; cursor: pointer; border: none; background: transparent; padding: 0; transition: transform 0.3s var(--spring); }
-.wave-launch:hover { transform: scale(1.03); }
-.wave-launch:active { transform: scale(0.97); }
-.wave-launch canvas { width: 100%; height: 100%; display: block; pointer-events: none; }
-.wave-launch-inner { position: absolute; z-index: 2; display: flex; flex-direction: column; align-items: center; gap: 6px; color: #fff; pointer-events: none; text-shadow: 0 2px 8px rgba(0,0,0,0.5); }
-.wave-launch-inner .icon { width: 36px; height: 36px; }
-.wave-launch-inner .lbl { font-size: 12px; font-weight: 800; letter-spacing: 0.04em; }
-.wave-mood-row { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
-.wave-chip { background: var(--bg-2); border: 1px solid var(--border); color: var(--text-dim); padding: 9px 16px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.15s ease, transform 0.15s var(--spring); white-space: nowrap; }
-.wave-chip .icon { width: 16px; height: 16px; }
-.wave-chip:hover { background: var(--bg-3); color: var(--text); }
+/* ============================================================
+   WAVE VIEW — отдельная вкладка
+   ============================================================ */
+#viewWave {
+  display: flex; flex-direction: column; align-items: center;
+  padding: 12px 0 32px; gap: 16px;
+}
+
+.wave-stage {
+  position: relative;
+  width: 260px; height: 260px;
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
+.wave-stage canvas {
+  width: 100%; height: 100%; display: block;
+  pointer-events: none;
+  /* Ограничение размера — важно для FPS */
+  max-width: 320px; max-height: 320px;
+}
+.wave-center {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  pointer-events: none;
+  padding: 0 22%;
+}
+.wave-cover {
+  width: 170px; height: 170px;
+  border-radius: 24px;
+  overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+  color: #fff;
+  box-shadow: 0 10px 28px rgba(0,0,0,0.45);
+  will-change: transform;
+  transform: translateZ(0);
+}
+.wave-cover img { width: 100%; height: 100%; object-fit: cover; }
+.wave-cover .icon { width: 56px; height: 56px; }
+
+.wave-info { text-align: center; max-width: 100%; padding: 0 16px; }
+.wave-title {
+  font-family: 'Inter', sans-serif;
+  font-size: 20px; font-weight: 900; letter-spacing: -0.02em;
+  color: var(--text); margin: 0 0 4px;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.wave-artist { font-size: 13px; color: var(--text-dim); }
+
+/* Скраббер */
+.wave-scrubber { width: 100%; max-width: 400px; padding: 0 16px; }
+.wave-scrubber-row { display: flex; align-items: center; gap: 8px; }
+.wave-time {
+  font-size: 11px; font-weight: 700; color: var(--text-mute);
+  font-variant-numeric: tabular-nums;
+  min-width: 36px; text-align: center; flex-shrink: 0;
+}
+.wave-scrubber-track {
+  position: relative; flex: 1; height: 22px;
+  display: flex; align-items: center;
+}
+.wave-scrubber-track input[type="range"] {
+  -webkit-appearance: none; appearance: none;
+  width: 100%; height: 22px; background: transparent;
+  cursor: pointer; outline: none; margin: 0;
+  position: relative; z-index: 2;
+}
+.wave-scrubber-track::before {
+  content: ''; position: absolute; left: 0; right: 0; top: 50%;
+  height: 4px; transform: translateY(-50%);
+  background: var(--bg-4); border-radius: 999px; pointer-events: none; z-index: 0;
+}
+.wave-scrubber-track::after {
+  content: ''; position: absolute; left: 0; top: 50%;
+  height: 4px; transform: translateY(-50%);
+  width: calc(var(--p, 0) * 100%);
+  background: linear-gradient(90deg, var(--accent-1), var(--accent-3));
+  border-radius: 999px; pointer-events: none; z-index: 1;
+}
+.wave-scrubber-track input[type="range"]::-webkit-slider-runnable-track { height: 22px; background: transparent; border: none; }
+.wave-scrubber-track input[type="range"]::-webkit-slider-thumb {
+  -webkit-appearance: none; appearance: none;
+  width: 14px; height: 14px; border-radius: 50%;
+  background: #fff; border: 2px solid var(--accent-2);
+  box-shadow: 0 2px 6px rgba(0,0,0,0.4);
+  cursor: grab; margin-top: 4px;
+}
+.wave-scrubber-track input[type="range"]::-moz-range-track { height: 22px; background: transparent; border: none; }
+.wave-scrubber-track input[type="range"]::-moz-range-thumb {
+  width: 14px; height: 14px; border-radius: 50%;
+  background: #fff; border: 2px solid var(--accent-2); cursor: grab;
+}
+
+/* Метки */
+.wave-markers { position: absolute; left: 0; right: 0; top: 50%; height: 22px; transform: translateY(-50%); pointer-events: none; z-index: 3; }
+.wave-marker {
+  position: absolute; top: 50%; transform: translate(-50%, -50%);
+  width: 10px; height: 10px; border-radius: 50%;
+  background: #FBBF24; border: 2px solid #fff;
+  cursor: pointer; pointer-events: auto;
+}
+.wave-marker:active { transform: translate(-50%, -50%) scale(1.3); }
+
+/* Управление */
+.wave-controls {
+  display: flex; align-items: center; justify-content: center;
+  gap: 16px; padding: 0 16px;
+}
+.wave-controls button {
+  background: none; border: none; color: var(--text);
+  cursor: pointer; padding: 8px; border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+}
+.wave-controls button:active { transform: scale(0.88); }
+.wave-controls .small { color: var(--text-mute); }
+.wave-controls .small.active { color: var(--accent-2); }
+.wave-play {
+  width: 64px; height: 64px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+  color: #fff; border: none;
+  display: flex; align-items: center; justify-content: center;
+  box-shadow: var(--shadow-md);
+}
+.wave-play .icon { width: 28px; height: 28px; }
+
+/* Настроение */
+.wave-mood-row {
+  display: flex; gap: 6px; flex-wrap: wrap; justify-content: center;
+  padding: 0 16px;
+}
+.wave-chip {
+  background: var(--bg-2); border: 1px solid var(--border);
+  color: var(--text-dim);
+  padding: 8px 14px; border-radius: 999px;
+  font-size: 12px; font-weight: 700; cursor: pointer;
+  display: inline-flex; align-items: center; gap: 5px;
+  white-space: nowrap;
+}
 .wave-chip:active { transform: scale(0.95); }
-.wave-chip.selected { background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); color: #fff; border-color: transparent; }
+.wave-chip.selected {
+  background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+  color: #fff; border-color: transparent;
+}
 
-/* FULLSCREEN WAVE */
-#waveFullscreen { position: fixed; inset: 0; z-index: 70; background: var(--bg-0); display: flex; flex-direction: column; transform: translateY(100%); transition: transform 0.5s var(--spring); will-change: transform; }
-#waveFullscreen.open { transform: translateY(0); }
-#waveFullscreen::before { content: ''; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(circle at 50% 45%, var(--accent-soft), transparent 65%); opacity: 0; transition: opacity 0.3s ease; }
-#waveFullscreen.playing::before { opacity: 1; }
-.wf-header { padding: 14px 20px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; position: relative; z-index: 2; }
-.wf-header button { background: var(--bg-2); border: 1px solid var(--border); color: var(--text); width: 40px; height: 40px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: background 0.15s ease, transform 0.15s var(--spring); }
-.wf-header button:hover { background: var(--bg-3); }
-.wf-header button:active { transform: scale(0.92); }
-.wf-context { font-size: 11px; color: var(--text-mute); font-weight: 800; letter-spacing: 0.18em; text-transform: uppercase; }
-.wf-body { flex: 1; overflow-y: auto; padding: 8px 20px 40px; display: flex; flex-direction: column; align-items: center; gap: 16px; position: relative; z-index: 2; }
-.wf-body::-webkit-scrollbar { width: 4px; }
-.wf-body::-webkit-scrollbar-thumb { background: var(--accent-2); border-radius: 999px; }
-.wf-wave-wrap { position: relative; width: min(88vw, 420px); height: min(88vw, 420px); display: flex; align-items: center; justify-content: center; flex-shrink: 0; }
-.wf-wave-wrap canvas { width: 100%; height: 100%; display: block; pointer-events: none; }
-.wf-wave-center { position: absolute; inset: 0; z-index: 2; display: flex; flex-direction: column; align-items: center; justify-content: center; pointer-events: none; padding: 0 18%; will-change: transform; }
-.wf-center-cover { width: 160px; height: 160px; border-radius: 22px; overflow: hidden; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); color: #fff; box-shadow: 0 12px 32px rgba(0,0,0,0.45), 0 0 0 1px rgba(255,255,255,0.06); margin-bottom: 14px; will-change: transform; transition: box-shadow 0.15s ease; }
-.wf-center-cover img { width: 100%; height: 100%; object-fit: cover; }
-.wf-center-cover .icon { width: 56px; height: 56px; }
-.wf-center-title { font-family: 'Inter', sans-serif; font-size: 17px; font-weight: 900; letter-spacing: -0.02em; color: var(--text); text-align: center; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-shadow: 0 2px 10px rgba(0,0,0,0.65); }
-.wf-center-artist { font-size: 12px; color: var(--text-dim); margin-top: 4px; text-align: center; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-shadow: 0 2px 10px rgba(0,0,0,0.65); }
-
-/* SCRUBBER + МЕТКИ */
-.wf-scrubber { width: 100%; max-width: 420px; display: flex; flex-direction: column; gap: 6px; margin-top: 4px; }
-.wf-scrubber-row { display: flex; align-items: center; gap: 10px; }
-.wf-time { font-size: 11px; font-weight: 700; color: var(--text-mute); font-variant-numeric: tabular-nums; min-width: 38px; text-align: center; flex-shrink: 0; }
-.wf-scrubber-track { position: relative; flex: 1; height: 22px; display: flex; align-items: center; }
-.wf-scrubber-track input[type="range"] { -webkit-appearance: none; appearance: none; width: 100%; height: 22px; background: transparent; cursor: pointer; outline: none; margin: 0; position: relative; z-index: 2; }
-.wf-scrubber-track::before { content: ''; position: absolute; left: 0; right: 0; top: 50%; height: 5px; transform: translateY(-50%); background: var(--bg-4); border-radius: 999px; pointer-events: none; z-index: 0; }
-.wf-scrubber-track::after { content: ''; position: absolute; left: 0; top: 50%; height: 5px; transform: translateY(-50%); width: calc(var(--p, 0) * 100%); background: linear-gradient(90deg, var(--accent-1), var(--accent-3)); border-radius: 999px; pointer-events: none; z-index: 1; transition: width 0.06s linear; }
-.wf-scrubber-track input[type="range"]::-webkit-slider-runnable-track { height: 22px; background: transparent; border: none; }
-.wf-scrubber-track input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 2px solid var(--accent-2); box-shadow: 0 2px 8px rgba(0,0,0,0.4), 0 0 0 0 rgba(167,139,250,0.4); cursor: grab; margin-top: 4px; transition: transform 0.15s var(--spring), box-shadow 0.15s ease; }
-.wf-scrubber-track:hover input[type="range"]::-webkit-slider-thumb { transform: scale(1.15); box-shadow: 0 2px 8px rgba(0,0,0,0.4), 0 0 0 6px rgba(167,139,250,0.18); }
-.wf-scrubber-track input[type="range"]:active::-webkit-slider-thumb { cursor: grabbing; transform: scale(1.25); }
-.wf-scrubber-track input[type="range"]::-moz-range-track { height: 22px; background: transparent; border: none; }
-.wf-scrubber-track input[type="range"]::-moz-range-thumb { width: 14px; height: 14px; border-radius: 50%; background: #fff; border: 2px solid var(--accent-2); box-shadow: 0 2px 8px rgba(0,0,0,0.4); cursor: grab; transition: transform 0.15s var(--spring); }
-.wf-scrubber-track:hover input[type="range"]::-moz-range-thumb { transform: scale(1.15); }
-
-/* Метки-закладки */
-.wf-markers { position: absolute; left: 0; right: 0; top: 50%; height: 22px; transform: translateY(-50%); pointer-events: none; z-index: 3; }
-.wf-marker { position: absolute; top: 50%; transform: translate(-50%, -50%); width: 12px; height: 12px; border-radius: 50%; background: #FBBF24; border: 2px solid #fff; box-shadow: 0 0 8px rgba(251,191,36,0.7); cursor: pointer; pointer-events: auto; transition: transform 0.15s var(--spring); }
-.wf-marker:hover { transform: translate(-50%, -50%) scale(1.3); }
-.wf-marker::after { content: ''; position: absolute; left: 50%; top: 100%; transform: translateX(-50%); width: 2px; height: 12px; background: linear-gradient(180deg, #FBBF24, transparent); }
-
-/* CONTROLS */
-.wf-controls { display: flex; align-items: center; justify-content: center; gap: 14px; width: 100%; max-width: 420px; }
-.wf-controls button { background: none; border: none; color: var(--text); cursor: pointer; padding: 8px; border-radius: 50%; display: flex; align-items: center; justify-content: center; transition: color 0.15s ease, transform 0.12s var(--spring), background 0.15s ease; }
-.wf-controls button:hover { color: var(--accent-2); }
-.wf-controls button:active { transform: scale(0.88); }
-.wf-controls .wf-small { color: var(--text-mute); }
-.wf-controls .wf-small.active { color: var(--accent-2); }
-.wf-play { width: 64px; height: 64px; border-radius: 50%; background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); color: #fff; border: none; display: flex; align-items: center; justify-content: center; box-shadow: var(--shadow-md); }
-.wf-play:hover { filter: brightness(1.08); }
-.wf-play .icon { width: 28px; height: 28px; }
-
-/* EFFECTS PANEL */
-.wf-fx { display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; width: 100%; max-width: 420px; }
-.wf-fx-btn { background: var(--bg-2); border: 1px solid var(--border); color: var(--text-dim); padding: 9px 14px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.15s ease, transform 0.12s var(--spring); white-space: nowrap; }
-.wf-fx-btn:hover { background: var(--bg-3); color: var(--text); }
-.wf-fx-btn:active { transform: scale(0.95); }
-.wf-fx-btn.active { background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); color: #fff; border-color: transparent; }
-.wf-marker-row { display: flex; gap: 8px; justify-content: center; width: 100%; max-width: 420px; }
-.wf-marker-btn { background: var(--bg-2); border: 1px solid var(--border); color: var(--text-dim); padding: 8px 14px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer; display: inline-flex; align-items: center; gap: 6px; transition: all 0.15s ease; }
-.wf-marker-btn:hover { background: var(--bg-3); color: var(--text); }
-
-/* CAR MODE */
-#carMode { position: fixed; inset: 0; z-index: 75; background: var(--bg-0); display: none; flex-direction: column; align-items: center; justify-content: center; padding: 32px; }
-#carMode.open { display: flex; }
-.car-title { font-family: 'Inter', sans-serif; font-size: 24px; font-weight: 900; color: var(--text); text-align: center; margin-bottom: 8px; }
-.car-artist { font-size: 16px; color: var(--text-dim); text-align: center; margin-bottom: 32px; }
-.car-wave-wrap { width: min(80vw, 360px); height: min(80vw, 360px); position: relative; margin-bottom: 32px; }
-.car-wave-wrap canvas { width: 100%; height: 100%; display: block; pointer-events: none; }
-.car-cover { position: absolute; inset: 30%; border-radius: 22px; overflow: hidden; display: flex; align-items: center; justify-content: center; background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); color: #fff; box-shadow: 0 12px 32px rgba(0,0,0,0.5); pointer-events: none; }
-.car-cover img { width: 100%; height: 100%; object-fit: cover; }
-.car-controls { display: flex; align-items: center; justify-content: center; gap: 32px; }
-.car-controls button { background: var(--bg-2); border: 1px solid var(--border); color: var(--text); width: 72px; height: 72px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; transition: transform 0.15s var(--spring), background 0.15s ease; }
-.car-controls button:hover { background: var(--bg-3); }
-.car-controls button:active { transform: scale(0.92); }
-.car-controls .car-play { width: 96px; height: 96px; background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); color: #fff; border: none; }
-.car-controls .car-play .icon { width: 40px; height: 40px; }
-.car-exit { position: absolute; top: 20px; right: 20px; background: var(--bg-2); border: 1px solid var(--border); color: var(--text); width: 44px; height: 44px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; }
-
-/* LIBRARY */
-.upload-btn { width: 100%; height: 48px; border-radius: var(--radius-md); background: var(--bg-2); border: 1px dashed var(--border-hi); color: var(--text); font-size: 14px; font-weight: 700; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 8px; transition: all 0.15s ease, transform 0.12s var(--spring); margin-bottom: 12px; }
-.upload-btn:hover { background: var(--bg-3); border-color: var(--accent-2); }
-.upload-btn:active { transform: scale(0.98); }
+/* ============================================================
+   LIBRARY
+   ============================================================ */
+.upload-btn {
+  width: 100%; height: 46px; border-radius: var(--r-md);
+  background: var(--bg-2); border: 1px dashed var(--border-hi);
+  color: var(--text); font-size: 14px; font-weight: 700;
+  cursor: pointer;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  margin-bottom: 10px;
+}
+.upload-btn:active { transform: scale(0.98); background: var(--bg-3); }
 .upload-btn .icon { color: var(--accent-2); }
 
-/* SETTINGS */
-.settings-block { background: var(--bg-2); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 16px; margin-bottom: 14px; }
-.settings-label { font-size: 11px; font-weight: 800; color: var(--text-mute); text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 10px; }
-.settings-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
-.settings-row span { font-size: 13px; color: var(--text-dim); }
-.theme-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
-.theme-card { background: var(--bg-3); border: 1px solid var(--border); border-radius: var(--radius-md); padding: 12px; cursor: pointer; display: flex; flex-direction: column; gap: 8px; transition: all 0.15s ease, transform 0.15s var(--spring); }
-.theme-card:hover { background: var(--bg-4); }
+/* ============================================================
+   SETTINGS — компактные табы
+   ============================================================ */
+.settings-tabs {
+  display: flex; gap: 4px;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  padding: 4px; margin-bottom: 16px;
+}
+.settings-tab {
+  flex: 1; padding: 9px 10px; border-radius: 999px;
+  background: transparent; border: none; cursor: pointer;
+  font-size: 12px; font-weight: 700; color: var(--text-dim);
+  white-space: nowrap;
+}
+.settings-tab.active {
+  background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+  color: #fff;
+}
+.settings-panel { display: block; }
+.settings-panel.hidden { display: none; }
+
+.settings-block {
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 14px; margin-bottom: 12px;
+}
+.settings-label {
+  font-size: 11px; font-weight: 800; color: var(--text-mute);
+  text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 10px;
+}
+
+/* Темы */
+.theme-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.theme-card {
+  background: var(--bg-3); border: 1px solid var(--border);
+  border-radius: var(--r-md); padding: 10px; cursor: pointer;
+  display: flex; flex-direction: column; gap: 6px;
+}
 .theme-card:active { transform: scale(0.97); }
 .theme-card.active { border-color: var(--accent-2); box-shadow: 0 0 0 2px var(--accent-soft); }
-.theme-swatch { height: 44px; border-radius: 10px; position: relative; overflow: hidden; }
-.theme-name { font-size: 12px; font-weight: 800; color: var(--text); text-align: left; }
+.theme-swatch { height: 40px; border-radius: 8px; }
+.theme-name { font-size: 11px; font-weight: 800; color: var(--text); text-align: left; }
 
-/* Живой эквалайзер */
-.eq-visualizer { display: flex; align-items: flex-end; gap: 6px; height: 60px; margin-bottom: 12px; padding: 0 8px; }
-.eq-bar { flex: 1; background: linear-gradient(180deg, var(--accent-3), var(--accent-1)); border-radius: 4px 4px 0 0; height: 10%; transition: height 0.08s linear; min-height: 4px; }
-.eq-bands { display: flex; gap: 8px; justify-content: space-between; align-items: flex-end; padding: 8px; }
+/* Эквалайзер */
+.eq-visualizer {
+  display: flex; align-items: flex-end; gap: 6px;
+  height: 56px; margin-bottom: 12px; padding: 0 8px;
+}
+.eq-bar {
+  flex: 1;
+  background: linear-gradient(180deg, var(--accent-3), var(--accent-1));
+  border-radius: 4px 4px 0 0;
+  height: 10%; transition: height 0.08s linear;
+  min-height: 4px;
+}
+.eq-bands {
+  display: flex; gap: 6px; justify-content: space-between;
+  align-items: flex-end; padding: 8px 4px;
+}
 .eq-band { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 6px; }
-.eq-slider { -webkit-appearance: none; appearance: none; width: 100%; height: 120px; writing-mode: vertical-lr; direction: rtl; background: transparent; cursor: pointer; }
-.eq-slider::-webkit-slider-runnable-track { width: 6px; background: var(--bg-4); border-radius: 999px; }
-.eq-slider::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; border-radius: 50%; background: linear-gradient(135deg, var(--accent-2), var(--accent-3)); cursor: pointer; margin-left: -7px; }
-.eq-slider::-moz-range-thumb { width: 20px; height: 20px; border-radius: 50%; background: linear-gradient(135deg, var(--accent-2), var(--accent-3)); border: none; cursor: pointer; }
-.eq-slider::-moz-range-track { width: 6px; background: var(--bg-4); border-radius: 999px; }
+.eq-slider {
+  -webkit-appearance: none; appearance: none;
+  width: 100%; height: 110px;
+  writing-mode: vertical-lr; direction: rtl;
+  background: transparent; cursor: pointer;
+}
+.eq-slider::-webkit-slider-runnable-track { width: 5px; background: var(--bg-4); border-radius: 999px; }
+.eq-slider::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 18px; height: 18px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-2), var(--accent-3));
+  cursor: pointer; margin-left: -6.5px;
+}
+.eq-slider::-moz-range-thumb {
+  width: 18px; height: 18px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-2), var(--accent-3));
+  border: none; cursor: pointer;
+}
+.eq-slider::-moz-range-track { width: 5px; background: var(--bg-4); border-radius: 999px; }
 .eq-band-label { font-size: 10px; font-weight: 700; color: var(--text-mute); text-align: center; }
+
 .eq-presets { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 10px; }
-.eq-preset { background: var(--bg-3); border: 1px solid var(--border); color: var(--text-dim); padding: 8px 14px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.15s ease, transform 0.15s var(--spring); }
-.eq-preset:hover { background: var(--bg-4); color: var(--text); }
-.eq-preset:active { transform: scale(0.94); }
+.eq-preset {
+  background: var(--bg-3); border: 1px solid var(--border);
+  color: var(--text-dim);
+  padding: 7px 12px; border-radius: 999px;
+  font-size: 11px; font-weight: 700; cursor: pointer;
+}
 .eq-preset.active { background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); color: #fff; border-color: transparent; }
 
+/* Эффекты */
 .fx-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
-.fx-btn { background: var(--bg-3); border: 1px solid var(--border); color: var(--text); padding: 12px 14px; border-radius: var(--radius-md); font-size: 13px; font-weight: 700; cursor: pointer; display: flex; align-items: center; gap: 8px; transition: all 0.15s ease, transform 0.15s var(--spring); }
-.fx-btn:hover { background: var(--bg-4); }
+.fx-btn {
+  background: var(--bg-3); border: 1px solid var(--border);
+  color: var(--text);
+  padding: 10px 12px; border-radius: var(--r-md);
+  font-size: 12px; font-weight: 700; cursor: pointer;
+  display: flex; align-items: center; gap: 6px;
+}
 .fx-btn:active { transform: scale(0.96); }
 .fx-btn.active { background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); color: #fff; border-color: transparent; }
-.fx-btn .icon { color: var(--accent-2); }
+.fx-btn .icon { color: var(--accent-2); width: 16px; height: 16px; }
 .fx-btn.active .icon { color: #fff; }
 
-.speed-row { display: flex; align-items: center; gap: 12px; margin-top: 8px; }
+.speed-row { display: flex; align-items: center; gap: 10px; margin-top: 8px; }
 .speed-row input[type="range"] { flex: 1; accent-color: var(--accent-2); }
 .speed-value { font-size: 12px; font-weight: 800; color: var(--accent-2); min-width: 42px; text-align: right; }
 
-.style-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
-.style-btn { background: var(--bg-3); border: 1px solid var(--border); color: var(--text-dim); padding: 8px 14px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.15s ease; }
-.style-btn:hover { background: var(--bg-4); color: var(--text); }
-.style-btn.active { background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); color: #fff; border-color: transparent; }
+/* Админ-панель */
+.admin-list { display: flex; flex-direction: column; gap: 6px; }
+.admin-track-row {
+  display: flex; align-items: center; gap: 10px;
+  padding: 8px 10px; background: var(--bg-3); border-radius: var(--r-md);
+  border: 1px solid var(--border);
+  contain: content;
+}
+.admin-track-cover {
+  width: 40px; height: 40px; border-radius: 10px;
+  overflow: hidden; flex-shrink: 0;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff;
+}
+.admin-track-cover img { width: 100%; height: 100%; object-fit: cover; }
+.admin-track-meta { flex: 1; min-width: 0; }
+.admin-track-title { font-size: 13px; font-weight: 700; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.admin-track-artist { font-size: 11px; color: var(--text-mute); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.admin-track-del {
+  background: rgba(239,68,68,0.12); border: 1px solid rgba(239,68,68,0.25);
+  color: #F87171; padding: 6px 10px; border-radius: 8px;
+  font-size: 11px; font-weight: 700; cursor: pointer;
+  display: flex; align-items: center; gap: 4px;
+}
+.admin-track-del:active { transform: scale(0.94); }
 
-.timer-row { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
-.timer-btn { background: var(--bg-3); border: 1px solid var(--border); color: var(--text-dim); padding: 8px 14px; border-radius: 999px; font-size: 12px; font-weight: 700; cursor: pointer; transition: all 0.15s ease; }
-.timer-btn:hover { background: var(--bg-4); color: var(--text); }
-.timer-btn.active { background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); color: #fff; border-color: transparent; }
-.timer-status { font-size: 12px; color: var(--accent-2); font-weight: 700; margin-top: 8px; text-align: center; }
-
-/* MINI PLAYER */
-.mini-player { position: absolute; left: 12px; right: 12px; bottom: 78px; background: var(--glass-2); backdrop-filter: blur(24px) saturate(1.6); -webkit-backdrop-filter: blur(24px) saturate(1.6); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 10px 12px; display: flex; align-items: center; gap: 12px; box-shadow: var(--shadow-md); cursor: pointer; z-index: 30; transition: transform 0.3s var(--spring), opacity 0.25s ease; }
+/* ============================================================
+   MINI PLAYER — без backdrop-filter
+   ============================================================ */
+.mini-player {
+  position: absolute; left: 12px; right: 12px; bottom: 72px;
+  background: #1E1B2E;
+  border: 1px solid var(--border);
+  border-radius: var(--r-lg);
+  padding: 10px 12px;
+  display: flex; align-items: center; gap: 12px;
+  box-shadow: var(--shadow-md);
+  cursor: pointer; z-index: 30;
+  transition: transform 0.25s var(--spring), opacity 0.2s ease;
+  will-change: transform;
+  transform: translateZ(0);
+}
 .mini-player.hidden { transform: translateY(140%); opacity: 0; pointer-events: none; }
-.mini-player:active { transform: scale(0.99); }
-.mini-cover { width: 44px; height: 44px; border-radius: 12px; flex-shrink: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; color: #fff; box-shadow: var(--shadow-sm); }
+.mini-cover {
+  width: 44px; height: 44px; border-radius: 12px;
+  flex-shrink: 0; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff;
+}
 .mini-cover img { width: 100%; height: 100%; object-fit: cover; }
 .mini-info { flex: 1; min-width: 0; }
 .mini-title { font-size: 13px; font-weight: 800; color: var(--text); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .mini-artist { font-size: 11px; color: var(--text-mute); margin-top: 1px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.mini-btn { width: 36px; height: 36px; border-radius: 50%; background: transparent; border: none; color: var(--text); display: flex; align-items: center; justify-content: center; cursor: pointer; flex-shrink: 0; transition: background 0.15s ease, transform 0.12s var(--spring), color 0.15s ease; }
-.mini-btn:hover { background: var(--bg-3); }
+.mini-btn {
+  width: 36px; height: 36px; border-radius: 50%;
+  background: transparent; border: none; color: var(--text);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; flex-shrink: 0;
+}
 .mini-btn:active { transform: scale(0.88); }
 .mini-btn.like-btn.active { color: #F43F5E; }
 .mini-btn.play-btn { background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); color: #fff; }
-.mini-btn.play-btn:hover { filter: brightness(1.08); }
-.mini-progress-line { position: absolute; left: 12px; right: 12px; bottom: 4px; height: 2px; background: var(--bg-4); border-radius: 2px; overflow: hidden; }
-.mini-progress-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--accent-1), var(--accent-3)); transition: width 0.1s linear; }
+.mini-progress-line {
+  position: absolute; left: 12px; right: 12px; bottom: 4px;
+  height: 2px; background: var(--bg-4); border-radius: 2px; overflow: hidden;
+}
+.mini-progress-fill {
+  height: 100%; width: 0%;
+  background: linear-gradient(90deg, var(--accent-1), var(--accent-3));
+  transition: width 0.1s linear;
+}
 
-/* BOTTOM NAV */
-.bottom-nav { position: absolute; left: 0; right: 0; bottom: 0; background: var(--glass-2); backdrop-filter: blur(24px) saturate(1.6); -webkit-backdrop-filter: blur(24px) saturate(1.6); border-top: 1px solid var(--border); display: flex; align-items: center; justify-content: space-around; padding: 8px 8px calc(8px + env(safe-area-inset-bottom, 0px)); z-index: 25; }
-.nav-btn { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; padding: 6px 4px; background: transparent; border: none; cursor: pointer; color: var(--text-mute); font-size: 10px; font-weight: 700; transition: color 0.2s ease, transform 0.15s var(--spring); position: relative; }
+/* ============================================================
+   BOTTOM NAV — единственный с лёгким blur
+   ============================================================ */
+.bottom-nav {
+  position: absolute; left: 0; right: 0; bottom: 0;
+  background: rgba(22, 19, 36, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-top: 1px solid var(--border);
+  display: flex; align-items: center; justify-content: space-around;
+  padding: 6px 8px calc(6px + env(safe-area-inset-bottom, 0px));
+  z-index: 25;
+}
+[data-theme="lavender"] .bottom-nav { background: rgba(245,243,255,0.92); }
+.nav-btn {
+  flex: 1; display: flex; flex-direction: column; align-items: center; gap: 2px;
+  padding: 6px 4px; background: transparent; border: none; cursor: pointer;
+  color: var(--text-mute); font-size: 10px; font-weight: 700;
+  position: relative;
+}
 .nav-btn .icon { width: 22px; height: 22px; }
 .nav-btn:active { transform: scale(0.92); }
 .nav-btn.active { color: var(--accent-2); }
-.nav-btn-center { flex: 0 0 auto; margin-top: -28px; }
-.nav-btn-center .nav-center-circle { width: 54px; height: 54px; border-radius: 50%; background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); display: flex; align-items: center; justify-content: center; color: #fff; box-shadow: var(--shadow-md); border: 3px solid var(--bg-0); transition: transform 0.2s var(--spring), filter 0.15s ease; }
-.nav-btn-center:hover .nav-center-circle { filter: brightness(1.08); }
+
+.nav-btn-center { flex: 0 0 auto; margin-top: -26px; }
+.nav-btn-center .nav-center-circle {
+  width: 52px; height: 52px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+  display: flex; align-items: center; justify-content: center;
+  color: #fff;
+  box-shadow: 0 6px 18px rgba(139, 92, 246, 0.35);
+  border: 3px solid var(--bg-0);
+}
 .nav-btn-center:active .nav-center-circle { transform: scale(0.92); }
 .nav-btn-center .nav-center-circle .icon { width: 24px; height: 24px; }
-.nav-btn-center span { margin-top: 2px; }
 
-/* SECTION HEADER (для разделов) */
-.section-header { display: flex; align-items: center; gap: 12px; margin: 8px 0 16px; }
-.section-header .back-btn { background: var(--bg-2); border: 1px solid var(--border); color: var(--text); width: 40px; height: 40px; border-radius: 50%; cursor: pointer; display: flex; align-items: center; justify-content: center; flex-shrink: 0; transition: background 0.15s ease, transform 0.15s var(--spring); }
-.section-header .back-btn:hover { background: var(--bg-3); }
+/* ============================================================
+   SECTION VIEW (универсальный для подборок/плейлистов)
+   ============================================================ */
+.section-header { display: flex; align-items: center; gap: 10px; margin: 4px 0 14px; }
+.section-header .back-btn {
+  background: var(--bg-2); border: 1px solid var(--border);
+  color: var(--text); width: 38px; height: 38px; border-radius: 50%;
+  cursor: pointer; display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0;
+}
 .section-header .back-btn:active { transform: scale(0.92); }
-.section-header h2 { font-family: 'Inter', sans-serif; font-size: 22px; font-weight: 900; letter-spacing: -0.03em; margin: 0; flex: 1; }
+.section-header h2 {
+  font-family: 'Inter', sans-serif;
+  font-size: 20px; font-weight: 900; letter-spacing: -0.03em;
+  margin: 0; flex: 1;
+  overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
 
-/* PLAYLIST HEADER */
-.playlist-header { display: flex; gap: 16px; align-items: center; margin-bottom: 16px; }
-.playlist-cover { width: 120px; height: 120px; border-radius: 20px; flex-shrink: 0; overflow: hidden; display: flex; align-items: center; justify-content: center; color: #fff; box-shadow: var(--shadow-md); }
+.playlist-header { display: flex; gap: 12px; align-items: center; margin-bottom: 12px; }
+.playlist-cover {
+  width: 100px; height: 100px; border-radius: 20px;
+  flex-shrink: 0; overflow: hidden;
+  display: flex; align-items: center; justify-content: center;
+  color: #fff;
+}
 .playlist-cover img { width: 100%; height: 100%; object-fit: cover; }
 .playlist-info { flex: 1; min-width: 0; }
-.playlist-name { font-family: 'Inter', sans-serif; font-size: 22px; font-weight: 900; letter-spacing: -0.03em; margin: 0 0 4px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.playlist-count { font-size: 13px; color: var(--text-mute); }
-.playlist-play-btn { background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); color: #fff; font-weight: 800; padding: 12px 20px; border-radius: 999px; border: none; cursor: pointer; display: inline-flex; align-items: center; gap: 8px; margin-top: 10px; font-size: 14px; transition: transform 0.12s var(--spring), filter 0.15s ease; }
-.playlist-play-btn:hover { filter: brightness(1.08); }
+.playlist-name {
+  font-family: 'Inter', sans-serif;
+  font-size: 18px; font-weight: 900; letter-spacing: -0.03em;
+  margin: 0 0 2px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+}
+.playlist-count { font-size: 12px; color: var(--text-mute); }
+.playlist-play-btn {
+  background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+  color: #fff; font-weight: 800;
+  padding: 10px 16px; border-radius: 999px; border: none;
+  cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
+  margin-top: 8px; font-size: 13px;
+}
 .playlist-play-btn:active { transform: scale(0.96); }
 
-/* ADD TRACK SCREEN */
-#addTrackScreen { position: fixed; inset: 0; z-index: 90; background: var(--bg-0); display: flex; flex-direction: column; transform: translateY(100%); transition: transform 0.45s var(--spring); }
+/* ============================================================
+   ADD TRACK SCREEN
+   ============================================================ */
+#addTrackScreen {
+  position: fixed; inset: 0; z-index: 90;
+  background: var(--bg-0);
+  display: flex; flex-direction: column;
+  transform: translateY(100%);
+  transition: transform 0.35s var(--spring);
+  will-change: transform;
+}
 #addTrackScreen.open { transform: translateY(0); }
-.at-header { background: var(--glass-2); backdrop-filter: blur(20px); border-bottom: 1px solid var(--border); padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; flex-shrink: 0; }
-.at-header button { color: var(--accent-2); font-size: 15px; font-weight: 700; padding: 4px 8px; display: flex; align-items: center; gap: 6px; background: transparent; border: none; cursor: pointer; }
+.at-header {
+  background: var(--bg-2);
+  border-bottom: 1px solid var(--border);
+  padding: 12px 16px;
+  display: flex; align-items: center; justify-content: space-between;
+  flex-shrink: 0;
+}
+.at-header button {
+  color: var(--accent-2); font-size: 15px; font-weight: 700;
+  padding: 4px 8px; display: flex; align-items: center; gap: 6px;
+  background: transparent; border: none; cursor: pointer;
+}
 .at-body { flex: 1; overflow-y: auto; padding: 16px; }
-.at-input, .at-select { background: var(--bg-2); border: 1px solid var(--border); color: var(--text); border-radius: var(--radius-md); padding: 12px 14px; font-size: 15px; width: 100%; outline: none; font-family: inherit; transition: border-color 0.15s ease, box-shadow 0.15s ease; }
-.at-input:focus, .at-select:focus { border-color: var(--accent-2); box-shadow: 0 0 0 3px var(--accent-soft); }
+.at-input, .at-select {
+  background: var(--bg-2); border: 1px solid var(--border);
+  color: var(--text); border-radius: var(--r-md);
+  padding: 12px 14px; font-size: 15px; width: 100%;
+  outline: none; font-family: inherit;
+}
+.at-input:focus, .at-select:focus { border-color: var(--accent-2); }
 .at-input::placeholder { color: var(--text-mute); opacity: 0.7; }
-.at-label { display: block; font-size: 11px; font-weight: 800; color: var(--text-mute); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.12em; }
-.at-block { background: var(--bg-2); border: 1px solid var(--border); border-radius: var(--radius-lg); padding: 16px; margin-bottom: 14px; }
-.at-cover-preview { width: 140px; height: 140px; border-radius: var(--radius-lg); background: var(--bg-3); display: flex; align-items: center; justify-content: center; color: var(--text-mute); overflow: hidden; margin: 0 auto; position: relative; }
+.at-label {
+  display: block; font-size: 11px; font-weight: 800;
+  color: var(--text-mute); margin-bottom: 6px;
+  text-transform: uppercase; letter-spacing: 0.12em;
+}
+.at-block {
+  background: var(--bg-2); border: 1px solid var(--border);
+  border-radius: var(--r-lg); padding: 14px; margin-bottom: 12px;
+}
+.at-cover-preview {
+  width: 120px; height: 120px; border-radius: var(--r-lg);
+  background: var(--bg-3);
+  display: flex; align-items: center; justify-content: center;
+  color: var(--text-mute); overflow: hidden;
+  margin: 0 auto; position: relative;
+}
 .at-cover-preview img { width: 100%; height: 100%; object-fit: cover; }
-.at-cover-btn { position: absolute; bottom: -8px; right: -8px; width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); color: #fff; display: flex; align-items: center; justify-content: center; cursor: pointer; border: 2px solid var(--bg-0); transition: transform 0.12s var(--spring), filter 0.15s ease; }
-.at-cover-btn:hover { filter: brightness(1.08); }
+.at-cover-btn {
+  position: absolute; bottom: -8px; right: -8px;
+  width: 36px; height: 36px; border-radius: 50%;
+  background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+  color: #fff;
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; border: 2px solid var(--bg-0);
+}
 .at-cover-btn:active { transform: scale(0.9); }
-.at-tab-row { display: flex; gap: 8px; margin-bottom: 12px; }
-.at-tab { flex: 1; padding: 10px 12px; border-radius: var(--radius-md); font-size: 13px; font-weight: 700; text-align: center; cursor: pointer; background: var(--bg-3); border: 1px solid var(--border); color: var(--text-dim); display: flex; align-items: center; justify-content: center; gap: 6px; transition: all 0.15s ease; }
+.at-tab-row { display: flex; gap: 8px; margin-bottom: 10px; }
+.at-tab {
+  flex: 1; padding: 9px 10px; border-radius: var(--r-md);
+  font-size: 12px; font-weight: 700; text-align: center;
+  cursor: pointer; background: var(--bg-3);
+  border: 1px solid var(--border); color: var(--text-dim);
+  display: flex; align-items: center; justify-content: center; gap: 5px;
+}
 .at-tab.active { background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); color: #fff; border-color: transparent; }
-.at-audio-drop { border: 2px dashed var(--border-hi); border-radius: var(--radius-md); padding: 20px; text-align: center; cursor: pointer; transition: all 0.15s ease; }
-.at-audio-drop:hover { border-color: var(--accent-2); background: var(--accent-soft); }
+.at-audio-drop {
+  border: 2px dashed var(--border-hi);
+  border-radius: var(--r-md); padding: 18px;
+  text-align: center; cursor: pointer;
+}
 .at-audio-drop.has-file { border-color: var(--accent-2); border-style: solid; background: var(--accent-soft); }
-.at-publish-btn { background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); color: #fff; font-weight: 800; border-radius: var(--radius-lg); padding: 14px 16px; width: 100%; cursor: pointer; border: none; transition: transform 0.12s var(--spring), filter 0.15s ease; font-size: 15px; display: flex; align-items: center; justify-content: center; gap: 8px; box-shadow: var(--shadow-sm); }
-.at-publish-btn:hover { filter: brightness(1.08); }
+.at-publish-btn {
+  background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+  color: #fff; font-weight: 800;
+  border-radius: var(--r-lg); padding: 14px 16px; width: 100%;
+  cursor: pointer; border: none; font-size: 15px;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+}
 .at-publish-btn:active { transform: scale(0.98); }
-.at-error { background: rgba(239,68,68,0.10); border: 1px solid rgba(239,68,68,0.25); color: #FCA5A5; border-radius: var(--radius-sm); padding: 10px 14px; font-size: 13px; margin-bottom: 12px; }
+.at-error {
+  background: rgba(239,68,68,0.10); border: 1px solid rgba(239,68,68,0.25);
+  color: #FCA5A5; border-radius: var(--r-sm); padding: 10px 14px;
+  font-size: 13px; margin-bottom: 12px;
+}
 
-/* MODALS */
-.modal-backdrop { position: fixed; inset: 0; z-index: 95; background: rgba(0,0,0,0.55); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: 16px; }
+/* ============================================================
+   MODALS
+   ============================================================ */
+.modal-backdrop {
+  position: fixed; inset: 0; z-index: 95;
+  background: rgba(0,0,0,0.55);
+  display: flex; align-items: center; justify-content: center; padding: 16px;
+}
 .modal-backdrop.hidden { display: none; }
-.modal-box { width: 100%; max-width: 340px; background: var(--glass-2); backdrop-filter: blur(24px) saturate(1.5); border: 1px solid var(--border); border-radius: var(--radius-xl); box-shadow: var(--shadow-lg); overflow: hidden; text-align: center; }
-.modal-box.wide { max-width: 440px; }
-.pm-avatar { width: 86px; height: 86px; border-radius: 50%; margin: 24px auto 12px; background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); border: 3px solid var(--border-hi); display: flex; align-items: center; justify-content: center; font-size: 34px; font-weight: 900; color: #fff; overflow: hidden; }
-.pm-name { font-size: 18px; font-weight: 900; color: var(--text); }
-.pm-username { font-size: 13px; color: var(--accent-2); margin-top: 2px; font-weight: 700; }
-.pm-stats { display: flex; gap: 10px; justify-content: center; margin: 18px 0 8px; padding: 0 20px; }
-.pm-stat { flex: 1; background: var(--bg-3); border-radius: var(--radius-md); padding: 12px; border: 1px solid var(--border); }
-.pm-stat .v { font-size: 20px; font-weight: 900; color: var(--accent-2); }
+.modal-box {
+  width: 100%; max-width: 340px;
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: var(--r-xl);
+  box-shadow: var(--shadow-md);
+  overflow: hidden; text-align: center;
+}
+.modal-box.wide { max-width: 420px; }
+
+.pm-avatar {
+  width: 80px; height: 80px; border-radius: 50%;
+  margin: 20px auto 10px;
+  background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+  border: 3px solid var(--border-hi);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 30px; font-weight: 900; color: #fff;
+  overflow: hidden;
+}
+.pm-name { font-size: 17px; font-weight: 900; color: var(--text); }
+.pm-username { font-size: 12px; color: var(--accent-2); margin-top: 2px; font-weight: 700; }
+.pm-stats { display: flex; gap: 8px; justify-content: center; margin: 16px 0 8px; padding: 0 16px; }
+.pm-stat { flex: 1; background: var(--bg-3); border-radius: var(--r-md); padding: 10px; border: 1px solid var(--border); }
+.pm-stat .v { font-size: 18px; font-weight: 900; color: var(--accent-2); }
 .pm-stat .l { font-size: 10px; color: var(--text-mute); margin-top: 2px; letter-spacing: 0.05em; }
 .pm-actions { display: flex; flex-direction: column; border-top: 1px solid var(--border); margin-top: 8px; }
-.pm-actions button { padding: 14px; font-size: 15px; font-weight: 700; cursor: pointer; border: none; background: transparent; transition: background 0.12s ease; display: flex; align-items: center; justify-content: center; gap: 8px; color: var(--text); }
-.pm-actions button:hover { background: var(--bg-3); }
+.pm-actions button {
+  padding: 13px; font-size: 14px; font-weight: 700;
+  cursor: pointer; border: none; background: transparent;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
+  color: var(--text);
+}
+.pm-actions button:active { background: var(--bg-3); }
 .pm-actions button.logout { color: #F87171; border-top: 1px solid var(--border); }
 .pm-actions button.delete-acc { color: #F87171; font-size: 12px; border-top: 1px solid var(--border); }
 .pm-actions button.close { color: var(--text-mute); border-top: 1px solid var(--border); }
-.cm-body { padding: 22px 20px 18px; }
-.cm-title { font-size: 17px; font-weight: 900; color: var(--text); margin-bottom: 6px; }
+
+.cm-body { padding: 20px 18px 16px; }
+.cm-title { font-size: 16px; font-weight: 900; color: var(--text); margin-bottom: 6px; }
 .cm-msg { font-size: 13px; color: var(--text-dim); line-height: 1.4; }
 .cm-actions { display: flex; flex-direction: column; border-top: 1px solid var(--border); }
-.cm-actions button { padding: 14px; font-size: 16px; font-weight: 700; cursor: pointer; border: none; background: transparent; transition: background 0.12s ease; }
-.cm-actions button:hover { background: var(--bg-3); }
+.cm-actions button { padding: 13px; font-size: 15px; font-weight: 700; cursor: pointer; border: none; background: transparent; }
+.cm-actions button:active { background: var(--bg-3); }
 .cm-ok { color: var(--accent-2); border-bottom: 1px solid var(--border); }
 .cm-cancel { color: var(--text-mute); }
 
-/* Модалка создания плейлиста */
-.pl-modal-body { padding: 20px; text-align: left; }
-.pl-modal-title { font-size: 18px; font-weight: 900; color: var(--text); margin-bottom: 14px; text-align: center; }
-.pl-cover-picker { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 14px; }
-.pl-cover-opt { aspect-ratio: 1; border-radius: 12px; cursor: pointer; border: 2px solid transparent; transition: transform 0.15s var(--spring), border-color 0.15s ease; }
-.pl-cover-opt:hover { transform: scale(1.05); }
+/* Плейлист-модалка */
+.pl-modal-body { padding: 18px; text-align: left; }
+.pl-modal-title { font-size: 17px; font-weight: 900; color: var(--text); margin-bottom: 12px; text-align: center; }
+.pl-cover-picker { display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin-bottom: 12px; }
+.pl-cover-opt { aspect-ratio: 1; border-radius: 10px; cursor: pointer; border: 2px solid transparent; }
 .pl-cover-opt.active { border-color: #fff; box-shadow: 0 0 0 2px var(--accent-2); }
-.pl-modal-actions { display: flex; gap: 8px; margin-top: 16px; }
-.pl-modal-actions button { flex: 1; padding: 12px; border-radius: var(--radius-md); font-size: 14px; font-weight: 800; cursor: pointer; border: none; transition: transform 0.12s var(--spring), filter 0.15s ease; }
+.pl-modal-actions { display: flex; gap: 8px; margin-top: 14px; }
+.pl-modal-actions button { flex: 1; padding: 11px; border-radius: var(--r-md); font-size: 13px; font-weight: 800; cursor: pointer; border: none; }
 .pl-modal-actions .cancel { background: var(--bg-3); color: var(--text-dim); }
 .pl-modal-actions .ok { background: linear-gradient(135deg, var(--accent-1), var(--accent-2)); color: #fff; }
-.pl-modal-actions button:active { transform: scale(0.97); }
 
-/* Меню выбора плейлиста */
-.pl-pick-list { display: flex; flex-direction: column; gap: 6px; padding: 0 16px 16px; max-height: 50vh; overflow-y: auto; }
-.pl-pick-item { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border-radius: var(--radius-md); background: var(--bg-3); border: 1px solid var(--border); cursor: pointer; transition: background 0.15s ease; color: var(--text); font-size: 14px; font-weight: 700; text-align: left; }
-.pl-pick-item:hover { background: var(--bg-4); }
-.pl-pick-cover { width: 36px; height: 36px; border-radius: 8px; flex-shrink: 0; }
+.pl-pick-list {
+  display: flex; flex-direction: column; gap: 6px;
+  padding: 0 14px 14px; max-height: 46vh; overflow-y: auto;
+}
+.pl-pick-item {
+  display: flex; align-items: center; gap: 10px;
+  padding: 10px 12px; border-radius: var(--r-md);
+  background: var(--bg-3); border: 1px solid var(--border);
+  cursor: pointer; color: var(--text); font-size: 13px; font-weight: 700;
+  text-align: left;
+}
+.pl-pick-item:active { background: var(--bg-4); }
+.pl-pick-cover { width: 34px; height: 34px; border-radius: 8px; flex-shrink: 0; }
 
-/* TOAST */
-#toastContainer { position: fixed; top: 20px; left: 50%; transform: translateX(-50%); z-index: 9999; pointer-events: none; display: flex; flex-direction: column; align-items: center; gap: 8px; width: max-content; max-width: calc(100vw - 32px); }
-.toast { padding: 12px 18px; border-radius: 999px; font-size: 13px; font-weight: 700; color: #fff; background: var(--bg-3); border: 1px solid var(--border-hi); box-shadow: var(--shadow-lg); backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%; }
+/* ============================================================
+   TOAST
+   ============================================================ */
+#toastContainer {
+  position: fixed; top: 20px; left: 50%; transform: translateX(-50%);
+  z-index: 9999; pointer-events: none;
+  display: flex; flex-direction: column; align-items: center; gap: 8px;
+  width: max-content; max-width: calc(100vw - 32px);
+}
+.toast {
+  padding: 11px 16px; border-radius: 999px;
+  font-size: 13px; font-weight: 700; color: #fff;
+  background: var(--bg-3); border: 1px solid var(--border-hi);
+  box-shadow: var(--shadow-md);
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 100%;
+}
 .toast.success { background: #059669; border-color: rgba(255,255,255,0.2); }
 .toast.error { background: #DC2626; border-color: rgba(255,255,255,0.2); }
-@keyframes toastIn { from { opacity: 0; transform: translateY(-16px) scale(0.96); } to { opacity: 1; transform: translateY(0) scale(1); } }
-@keyframes toastOut { from { opacity: 1; transform: translateY(0) scale(1); } to { opacity: 0; transform: translateY(-16px) scale(0.96); } }
-.toast-enter { animation: toastIn 0.28s var(--spring) both; }
-.toast-leave { animation: toastOut 0.28s ease both; }
+@keyframes toastIn { from { opacity: 0; transform: translateY(-14px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes toastOut { from { opacity: 1; transform: translateY(0); } to { opacity: 0; transform: translateY(-14px); } }
+.toast-enter { animation: toastIn 0.24s var(--spring) both; }
+.toast-leave { animation: toastOut 0.24s ease both; }
 
 @media (min-width: 768px) {
-  .app-scroll { padding: 12px 32px 340px; }
-  .mini-player { left: 24px; right: 24px; bottom: 88px; }
-  .wf-body { padding: 12px 32px 40px; }
-  .wf-center-cover { width: 165px; height: 165px; }
-  .wf-wave-wrap { width: min(80vw, 460px); height: min(80vw, 460px); }
+  .app-scroll { padding: 8px 28px 300px; }
+  .mini-player { left: 20px; right: 20px; bottom: 80px; }
+  .wave-stage { width: 300px; height: 300px; }
 }
 @media (max-width: 380px) {
-  .app-logo { font-size: 15px; }
-  .wf-wave-wrap { width: min(92vw, 320px); height: min(92vw, 320px); }
-  .wf-center-cover { width: 120px; height: 120px; border-radius: 18px; }
+  .app-logo { font-size: 14px; }
+  .wave-stage { width: 240px; height: 240px; }
+  .wave-cover { width: 150px; height: 150px; border-radius: 20px; }
   .auth-panel { padding: 24px 18px; }
 }
 </style>
@@ -565,12 +1078,13 @@ button { font-family: inherit; }
   <symbol id="i-slowed" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></symbol>
   <symbol id="i-nightcore" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h7l-1 8 10-12h-7z"/></symbol>
   <symbol id="i-bass" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v18M8 7v10M4 10v4M16 7v10M20 10v4"/></symbol>
-  <symbol id="i-car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M6 17a2 2 0 1 0 4 0M14 17a2 2 0 1 0 4 0M3 12l2-5h14l2 5v5H3z"/></symbol>
-  <symbol id="i-bookmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></symbol>
   <symbol id="i-8d" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M8 12a4 4 0 0 1 8 0"/><circle cx="12" cy="12" r="2" fill="currentColor"/></symbol>
+  <symbol id="i-bookmark" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></symbol>
 </svg>
 
-<!-- AUTH -->
+<!-- ============================================================
+     AUTH
+     ============================================================ -->
 <div id="authScreen">
   <div class="auth-brand">
     <div class="auth-brand-content">
@@ -643,21 +1157,19 @@ button { font-family: inherit; }
   </div>
 </div>
 
-<!-- APP -->
+<!-- ============================================================
+     APP
+     ============================================================ -->
 <div id="appShell">
   <header class="app-header">
     <div class="header-left">
       <button id="profileBtn" class="profile-btn" title="Профиль">
         <span id="profileBtnInitial">?</span>
       </button>
-      <button id="adminAddTrackBtn" class="admin-btn hidden">
-        <svg class="icon icon-sm"><use href="#i-plus"/></svg>
-        <span>Добавить</span>
-      </button>
     </div>
     <div class="app-logo">
       <div class="logo-mark"><svg class="icon"><use href="#i-note"/></svg></div>
-      <span class="brand-text">Zingoll Music</span>
+      <span class="brand-text">Zingoll</span>
     </div>
     <div class="header-right">
       <button id="themeToggleBtn" class="icon-btn" title="Темы">
@@ -674,23 +1186,15 @@ button { font-family: inherit; }
         <h1 id="homeGreeting">Добрый вечер</h1>
         <p id="homeSub">Что послушаем сегодня?</p>
       </div>
-      <div class="section-title">
-        <svg class="icon"><use href="#i-grid"/></svg>
-        <span>Подборки</span>
-      </div>
-      <div class="collections-row" id="collectionsRow"></div>
+
+      <div class="quick-row" id="quickRow"></div>
+
       <div class="section-title">
         <svg class="icon"><use href="#i-bookmark"/></svg>
-        <span>Мои плейлисты</span>
+        <span>Плейлисты</span>
       </div>
       <div class="collections-row" id="homePlaylistsRow"></div>
-      <div class="section-title">
-        <svg class="icon"><use href="#i-wave"/></svg>
-        <span>Недавно играло</span>
-      </div>
-      <div class="track-list" id="recentTracksList">
-        <div class="empty-state">Пока ничего не играло.</div>
-      </div>
+
       <div class="section-title">
         <svg class="icon"><use href="#i-note"/></svg>
         <span>Все треки</span>
@@ -700,7 +1204,7 @@ button { font-family: inherit; }
 
     <!-- SEARCH -->
     <div id="viewSearch" class="hidden">
-      <div class="section-title" style="margin-top: 8px;">
+      <div class="section-title" style="margin-top: 6px;">
         <svg class="icon"><use href="#i-search"/></svg>
         <span>Поиск</span>
       </div>
@@ -714,31 +1218,62 @@ button { font-family: inherit; }
 
     <!-- WAVE -->
     <div id="viewWave" class="hidden">
-      <div class="wave-intro">
-        <h2>Моя волна</h2>
-        <p>Персональный поток, который подстраивается под ваш ритм. Нажмите, чтобы погрузиться.</p>
-      </div>
-      <button class="wave-launch" id="waveLaunchBtn" type="button" aria-label="Открыть Мою волну">
-        <canvas id="wavePreviewCanvas"></canvas>
-        <div class="wave-launch-inner">
-          <svg class="icon"><use href="#i-wave"/></svg>
-          <span class="lbl">Моя волна</span>
+      <div class="wave-stage">
+        <canvas id="waveCanvas"></canvas>
+        <div class="wave-center">
+          <div class="wave-cover" id="waveCover">
+            <svg class="icon"><use href="#i-note"/></svg>
+          </div>
         </div>
-      </button>
+      </div>
+
+      <div class="wave-info">
+        <div class="wave-title" id="waveTitle">Выберите трек</div>
+        <div class="wave-artist" id="waveArtist">Нажмите Play, чтобы начать</div>
+      </div>
+
+      <div class="wave-scrubber">
+        <div class="wave-scrubber-row">
+          <span class="wave-time" id="waveCurrentTime">0:00</span>
+          <div class="wave-scrubber-track" id="waveScrubberTrack" style="--p: 0;">
+            <input id="waveScrubber" type="range" min="0" max="1000" step="1" value="0" aria-label="Перемотка" />
+            <div class="wave-markers" id="waveMarkers"></div>
+          </div>
+          <span class="wave-time" id="waveDuration">0:00</span>
+        </div>
+      </div>
+
+      <div class="wave-controls">
+        <button class="small" id="waveShuffleBtn" title="Перемешивание">
+          <svg class="icon"><use href="#i-shuffle"/></svg>
+        </button>
+        <button id="wavePrevBtn" title="Назад">
+          <svg class="icon"><use href="#i-prev"/></svg>
+        </button>
+        <button class="wave-play" id="wavePlayBtn" title="Играть/Пауза">
+          <svg class="icon"><use href="#i-play"/></svg>
+        </button>
+        <button id="waveNextBtn" title="Вперёд">
+          <svg class="icon"><use href="#i-next"/></svg>
+        </button>
+        <button class="small" id="waveRepeatBtn" title="Повтор">
+          <svg class="icon"><use href="#i-repeat"/></svg>
+        </button>
+      </div>
+
       <div class="wave-mood-row" id="waveMoodChips"></div>
-      <div class="wave-mood-row" id="waveCharChips"></div>
     </div>
 
     <!-- LIBRARY -->
     <div id="viewLibrary" class="hidden">
-      <div class="section-title" style="margin-top: 8px;">
+      <div class="section-title" style="margin-top: 6px;">
         <svg class="icon"><use href="#i-library"/></svg>
         <span>Медиатека</span>
       </div>
-      <div class="collections-row" id="libraryCollections"></div>
+      <div class="quick-row" id="libraryQuickRow"></div>
       <div class="section-title">
         <svg class="icon"><use href="#i-bookmark"/></svg>
-        <span>Мои плейлисты</span>
+        <span>Плейлисты</span>
       </div>
       <button id="createPlaylistBtnLib" class="upload-btn" type="button">
         <svg class="icon"><use href="#i-plus"/></svg>
@@ -757,7 +1292,7 @@ button { font-family: inherit; }
       <div id="localTracksList" class="track-list"></div>
     </div>
 
-    <!-- SECTION VIEW (универсальный для подборок/плейлистов/битов) -->
+    <!-- SECTION VIEW -->
     <div id="viewSection" class="hidden">
       <div class="section-header">
         <button class="back-btn" id="sectionBackBtn" type="button">
@@ -771,78 +1306,83 @@ button { font-family: inherit; }
 
     <!-- SETTINGS -->
     <div id="viewSettings" class="hidden">
-      <div class="section-title" style="margin-top: 8px;">
+      <div class="section-title" style="margin-top: 6px;">
         <svg class="icon"><use href="#i-settings"/></svg>
         <span>Настройки</span>
       </div>
-      <div class="settings-block">
-        <div class="settings-label">Цветовая тема</div>
-        <div class="theme-grid" id="themeGrid"></div>
+      <div class="settings-tabs">
+        <button class="settings-tab active" data-stab="sound" type="button">Звук</button>
+        <button class="settings-tab" data-stab="themes" type="button">Темы</button>
+        <button class="settings-tab" data-stab="admin" type="button">Админ</button>
       </div>
-      <div class="settings-block">
-        <div class="settings-label">Живой эквалайзер</div>
-        <div class="eq-visualizer" id="eqVisualizer">
-          <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
-          <div class="eq-bar"></div><div class="eq-bar"></div>
+
+      <!-- SOUND TAB -->
+      <div class="settings-panel" id="panelSound">
+        <div class="settings-block">
+          <div class="settings-label">Эквалайзер</div>
+          <div class="eq-visualizer" id="eqVisualizer">
+            <div class="eq-bar"></div><div class="eq-bar"></div><div class="eq-bar"></div>
+            <div class="eq-bar"></div><div class="eq-bar"></div>
+          </div>
+          <div class="eq-presets" id="eqPresets"></div>
+          <div class="eq-bands" id="eqBands"></div>
         </div>
-        <div class="eq-presets" id="eqPresets"></div>
-        <div class="eq-bands" id="eqBands"></div>
+        <div class="settings-block">
+          <div class="settings-label">Эффекты звука</div>
+          <div class="fx-grid" id="fxGrid">
+            <button class="fx-btn active" data-fx="original" type="button">
+              <svg class="icon"><use href="#i-music"/></svg>
+              <span>Оригинал</span>
+            </button>
+            <button class="fx-btn" data-fx="slowed" type="button">
+              <svg class="icon"><use href="#i-slowed"/></svg>
+              <span>Slowed + Reverb</span>
+            </button>
+            <button class="fx-btn" data-fx="nightcore" type="button">
+              <svg class="icon"><use href="#i-nightcore"/></svg>
+              <span>Nightcore</span>
+            </button>
+            <button class="fx-btn" data-fx="8d" type="button">
+              <svg class="icon"><use href="#i-8d"/></svg>
+              <span>8D-звук</span>
+            </button>
+          </div>
+          <div class="speed-row">
+            <span style="font-size: 12px; color: var(--text-dim);">Скорость</span>
+            <input id="speedSlider" type="range" min="0.7" max="1.4" step="0.01" value="1" />
+            <span class="speed-value" id="speedValue">1.00x</span>
+          </div>
+        </div>
+        <div class="settings-block">
+          <div class="settings-label">Чувствительность баса волны</div>
+          <div class="speed-row">
+            <input id="bassSensSlider" type="range" min="0.5" max="2.0" step="0.05" value="1" style="flex: 1; accent-color: var(--accent-2);" />
+            <span class="speed-value" id="bassSensValue">1.00</span>
+          </div>
+        </div>
       </div>
-      <div class="settings-block">
-        <div class="settings-label">Эффекты голоса и звука</div>
-        <div class="fx-grid" id="fxGrid">
-          <button class="fx-btn active" data-fx="original" type="button">
-            <svg class="icon icon-sm"><use href="#i-music"/></svg>
-            <span>Оригинал</span>
+
+      <!-- THEMES TAB -->
+      <div class="settings-panel hidden" id="panelThemes">
+        <div class="settings-block">
+          <div class="settings-label">Цветовая тема</div>
+          <div class="theme-grid" id="themeGrid"></div>
+        </div>
+      </div>
+
+      <!-- ADMIN TAB -->
+      <div class="settings-panel hidden" id="panelAdmin">
+        <div class="settings-block">
+          <div class="settings-label">Админ-панель</div>
+          <div id="adminPanelContent"></div>
+        </div>
+        <div class="settings-block">
+          <div class="settings-label">Профиль</div>
+          <button class="auth-guest" id="openProfileBtn" type="button">
+            <svg class="icon"><use href="#i-user"/></svg>
+            <span>Открыть профиль</span>
           </button>
-          <button class="fx-btn" data-fx="slowed" type="button">
-            <svg class="icon icon-sm"><use href="#i-slowed"/></svg>
-            <span>Slowed + Reverb</span>
-          </button>
-          <button class="fx-btn" data-fx="nightcore" type="button">
-            <svg class="icon icon-sm"><use href="#i-nightcore"/></svg>
-            <span>Nightcore</span>
-          </button>
-          <button class="fx-btn" data-fx="8d" type="button">
-            <svg class="icon icon-sm"><use href="#i-8d"/></svg>
-            <span>8D-звук</span>
-          </button>
         </div>
-        <div class="speed-row">
-          <span class="settings-row" style="font-size: 12px; color: var(--text-dim);">Скорость</span>
-          <input id="speedSlider" type="range" min="0.7" max="1.4" step="0.01" value="1" />
-          <span class="speed-value" id="speedValue">1.00x</span>
-        </div>
-      </div>
-      <div class="settings-block">
-        <div class="settings-label">Тюнинг волны</div>
-        <div class="speed-row">
-          <span class="settings-row" style="font-size: 12px; color: var(--text-dim);">Чувствительность баса</span>
-          <input id="bassSensSlider" type="range" min="0.5" max="2.0" step="0.05" value="1" />
-          <span class="speed-value" id="bassSensValue">1.00</span>
-        </div>
-        <div class="style-row" id="waveStyleRow">
-          <button class="style-btn active" data-style="neon" type="button">Неоновая сетка</button>
-          <button class="style-btn" data-style="pulsar" type="button">Пульсар</button>
-          <button class="style-btn" data-style="spectrum" type="button">Спектр-кольцо</button>
-        </div>
-      </div>
-      <div class="settings-block">
-        <div class="settings-label">Таймер сна</div>
-        <div class="timer-row" id="sleepTimerRow">
-          <button class="timer-btn" data-min="15" type="button">15 мин</button>
-          <button class="timer-btn" data-min="30" type="button">30 мин</button>
-          <button class="timer-btn" data-min="60" type="button">60 мин</button>
-          <button class="timer-btn" data-min="0" type="button">Выкл</button>
-        </div>
-        <div class="timer-status" id="sleepTimerStatus"></div>
-      </div>
-      <div class="settings-block">
-        <div class="settings-label">Профиль</div>
-        <button class="auth-guest" id="openProfileBtn" type="button">
-          <svg class="icon"><use href="#i-user"/></svg>
-          <span>Открыть профиль</span>
-        </button>
       </div>
     </div>
   </div>
@@ -877,7 +1417,7 @@ button { font-family: inherit; }
       <svg class="icon"><use href="#i-search"/></svg>
       <span>Поиск</span>
     </button>
-    <button class="nav-btn nav-btn-center" data-nav="wave" aria-label="Моя волна">
+    <button class="nav-btn nav-btn-center" data-nav="wave" aria-label="Волна">
       <div class="nav-center-circle">
         <svg class="icon"><use href="#i-wave"/></svg>
       </div>
@@ -894,122 +1434,17 @@ button { font-family: inherit; }
   </nav>
 </div>
 
-<!-- FULLSCREEN WAVE -->
-<div id="waveFullscreen">
-  <div class="wf-header">
-    <button id="wfCloseBtn" aria-label="Закрыть">
-      <svg class="icon"><use href="#i-chevron-down"/></svg>
-    </button>
-    <div class="wf-context">Моя волна</div>
-    <div style="display: flex; gap: 8px;">
-      <button id="wfCarBtn" aria-label="Режим в машине">
-        <svg class="icon"><use href="#i-car"/></svg>
-      </button>
-      <button id="wfMoreBtn" aria-label="Настройки">
-        <svg class="icon"><use href="#i-settings"/></svg>
-      </button>
-    </div>
-  </div>
-  <div class="wf-body">
-    <div class="wf-wave-wrap">
-      <canvas id="wfCanvas"></canvas>
-      <div class="wf-wave-center" id="wfWaveCenter">
-        <div class="wf-center-cover" id="wfCenterCover">
-          <svg class="icon"><use href="#i-note"/></svg>
-        </div>
-        <div class="wf-center-title" id="wfCenterTitle">—</div>
-        <div class="wf-center-artist" id="wfCenterArtist">Нажмите, чтобы начать</div>
-      </div>
-    </div>
-
-    <!-- SCRUBBER -->
-    <div class="wf-scrubber">
-      <div class="wf-scrubber-row">
-        <span class="wf-time" id="wfCurrentTime">0:00</span>
-        <div class="wf-scrubber-track" id="wfScrubberTrack" style="--p: 0;">
-          <input id="wfScrubber" type="range" min="0" max="1000" step="1" value="0" aria-label="Перемотка трека" />
-          <div class="wf-markers" id="wfMarkers"></div>
-        </div>
-        <span class="wf-time" id="wfDuration">0:00</span>
-      </div>
-    </div>
-
-    <!-- CONTROLS -->
-    <div class="wf-controls">
-      <button class="wf-small" id="wfShuffleBtn" title="Перемешивание">
-        <svg class="icon"><use href="#i-shuffle"/></svg>
-      </button>
-      <button id="wfPrevBtn" title="Назад">
-        <svg class="icon"><use href="#i-prev"/></svg>
-      </button>
-      <button class="wf-play" id="wfPlayBtn" title="Играть/Пауза">
-        <svg class="icon"><use href="#i-play"/></svg>
-      </button>
-      <button id="wfNextBtn" title="Вперёд">
-        <svg class="icon"><use href="#i-next"/></svg>
-      </button>
-      <button class="wf-small" id="wfRepeatBtn" title="Повтор">
-        <svg class="icon"><use href="#i-repeat"/></svg>
-      </button>
-    </div>
-
-    <!-- EFFECTS -->
-    <div class="wf-fx" id="wfFx">
-      <button class="wf-fx-btn active" data-fx="original" type="button">
-        <svg class="icon icon-sm"><use href="#i-music"/></svg>
-        <span>Оригинал</span>
-      </button>
-      <button class="wf-fx-btn" data-fx="slowed" type="button">
-        <svg class="icon icon-sm"><use href="#i-slowed"/></svg>
-        <span>Slowed + Reverb</span>
-      </button>
-      <button class="wf-fx-btn" data-fx="nightcore" type="button">
-        <svg class="icon icon-sm"><use href="#i-nightcore"/></svg>
-        <span>Nightcore</span>
-      </button>
-      <button class="wf-fx-btn" data-fx="8d" type="button">
-        <svg class="icon icon-sm"><use href="#i-8d"/></svg>
-        <span>8D-звук</span>
-      </button>
-    </div>
-
-    <!-- МЕТКИ -->
-    <div class="wf-marker-row">
-      <button class="wf-marker-btn" id="wfAddMarkerBtn" type="button">
-        <svg class="icon icon-sm"><use href="#i-bookmark"/></svg>
-        <span>Заценить дроп</span>
-      </button>
-    </div>
-  </div>
-</div>
-
-<!-- CAR MODE -->
-<div id="carMode">
-  <button class="car-exit" id="carExitBtn" type="button" aria-label="Выйти">
-    <svg class="icon"><use href="#i-close"/></svg>
-  </button>
-  <div class="car-wave-wrap">
-    <canvas id="carCanvas"></canvas>
-    <div class="car-cover" id="carCover"><svg class="icon"><use href="#i-note"/></svg></div>
-  </div>
-  <div class="car-title" id="carTitle">—</div>
-  <div class="car-artist" id="carArtist">—</div>
-  <div class="car-controls">
-    <button id="carPrevBtn" type="button"><svg class="icon"><use href="#i-prev"/></svg></button>
-    <button class="car-play" id="carPlayBtn" type="button"><svg class="icon"><use href="#i-play"/></svg></button>
-    <button id="carNextBtn" type="button"><svg class="icon"><use href="#i-next"/></svg></button>
-  </div>
-</div>
-
-<!-- ADD TRACK -->
+<!-- ============================================================
+     ADD TRACK SCREEN
+     ============================================================ -->
 <div id="addTrackScreen">
   <div class="at-header">
     <button id="atCloseBtn" type="button">
       <svg class="icon"><use href="#i-chevron-left"/></svg>
       <span>Назад</span>
     </button>
-    <div style="font-size: 16px; font-weight: 800;">Новый трек</div>
-    <div style="width: 64px;"></div>
+    <div style="font-size: 15px; font-weight: 800;">Новый трек</div>
+    <div style="width: 60px;"></div>
   </div>
   <div class="at-body">
     <div id="atError" class="at-error hidden"></div>
@@ -1024,17 +1459,14 @@ button { font-family: inherit; }
         </button>
         <input id="atCoverInput" type="file" accept="image/*" class="hidden" />
       </div>
-      <div style="font-size: 11px; color: var(--text-mute); text-align: center; margin-top: 14px;">
-        Изображение автоматически сожмётся до 300×300
-      </div>
     </div>
     <div class="at-block">
       <label class="at-label" for="atTitle">Название</label>
-      <input id="atTitle" type="text" maxlength="100" placeholder="Например: ДИНАСТИЯ" class="at-input" />
+      <input id="atTitle" type="text" maxlength="100" placeholder="Название трека" class="at-input" />
     </div>
     <div class="at-block">
       <label class="at-label" for="atArtist">Исполнитель</label>
-      <input id="atArtist" type="text" maxlength="100" placeholder="Например: madk1d, VILLIAN" class="at-input" />
+      <input id="atArtist" type="text" maxlength="100" placeholder="Исполнитель" class="at-input" />
     </div>
     <div class="at-block">
       <label class="at-label">Тип</label>
@@ -1048,13 +1480,13 @@ button { font-family: inherit; }
           Бит
         </button>
       </div>
-      <div id="atBeatFields" class="hidden" style="margin-top: 12px;">
-        <label class="at-label" for="atBpm">BPM / стиль (опционально)</label>
-        <input id="atBpm" type="text" maxlength="40" placeholder="Например: 140 BPM, Trap" class="at-input" />
+      <div id="atBeatFields" class="hidden" style="margin-top: 10px;">
+        <label class="at-label" for="atBpm">BPM / стиль</label>
+        <input id="atBpm" type="text" maxlength="40" placeholder="140 BPM, Trap" class="at-input" />
       </div>
     </div>
     <div class="at-block">
-      <label class="at-label" for="atGenre">Жанр / Настроение</label>
+      <label class="at-label" for="atGenre">Жанр</label>
       <select id="atGenre" class="at-select">
         <option value="rap">Рэп / Хип-хоп</option>
         <option value="phonk">Фонк</option>
@@ -1066,7 +1498,7 @@ button { font-family: inherit; }
       </select>
     </div>
     <div class="at-block">
-      <label class="at-label">Сама песня</label>
+      <label class="at-label">Аудио</label>
       <div class="at-tab-row">
         <button type="button" class="at-tab active" data-audio-mode="file">
           <svg class="icon icon-sm"><use href="#i-upload"/></svg>
@@ -1074,13 +1506,13 @@ button { font-family: inherit; }
         </button>
         <button type="button" class="at-tab" data-audio-mode="url">
           <svg class="icon icon-sm"><use href="#i-link"/></svg>
-          Ссылка MP3
+          Ссылка
         </button>
       </div>
       <div id="atAudioFileBox">
         <div id="atAudioDrop" class="at-audio-drop">
           <svg class="icon icon-lg" style="color: var(--accent-2);"><use href="#i-file-audio"/></svg>
-          <div id="atAudioFileName" style="font-size: 14px; font-weight: 700; margin-top: 8px;">Нажмите, чтобы выбрать файл</div>
+          <div id="atAudioFileName" style="font-size: 13px; font-weight: 700; margin-top: 6px;">Выбрать файл</div>
           <div style="font-size: 11px; color: var(--text-mute); margin-top: 4px;">MP3, WAV, OGG · до 6 МБ</div>
         </div>
         <input id="atAudioInput" type="file" accept="audio/*" class="hidden" />
@@ -1088,22 +1520,21 @@ button { font-family: inherit; }
       </div>
       <div id="atAudioUrlBox" class="hidden">
         <input id="atAudioUrl" type="url" placeholder="https://example.com/song.mp3" class="at-input" />
-        <div style="font-size: 11px; color: var(--text-mute); margin-top: 8px;">
-          Используйте этот способ для треков больше 6 МБ
-        </div>
       </div>
     </div>
     <button id="atPublishBtn" class="at-publish-btn">
       <svg class="icon"><use href="#i-upload"/></svg>
       <span>Опубликовать</span>
     </button>
-    <div style="text-align: center; font-size: 11px; color: var(--text-mute); margin-top: 12px; margin-bottom: 16px;">
-      Трек появится у всех пользователей Zingoll Music
+    <div style="text-align: center; font-size: 11px; color: var(--text-mute); margin-top: 10px; margin-bottom: 14px;">
+      Трек появится у всех пользователей
     </div>
   </div>
 </div>
 
-<!-- PROFILE MODAL -->
+<!-- ============================================================
+     PROFILE MODAL
+     ============================================================ -->
 <div id="profileModal" class="modal-backdrop hidden">
   <div class="modal-box">
     <div class="pm-avatar" id="pmAvatar">
@@ -1114,28 +1545,26 @@ button { font-family: inherit; }
     <div class="pm-stats">
       <div class="pm-stat">
         <div class="v" id="pmTracksCount">0</div>
-        <div class="l">Добавлено треков</div>
+        <div class="l">Треков</div>
       </div>
       <div class="pm-stat">
         <div class="v" id="pmLikedCount">0</div>
-        <div class="l">В Любимом</div>
+        <div class="l">Любимых</div>
       </div>
     </div>
     <div class="pm-actions">
       <button class="logout" id="pmLogoutBtn">
         <svg class="icon"><use href="#i-logout"/></svg>
-        <span>Выйти из аккаунта</span>
-      </button>
-      <button class="delete-acc" id="pmDeleteBtn">
-        <svg class="icon icon-sm"><use href="#i-trash"/></svg>
-        <span>Удалить аккаунт</span>
+        <span>Выйти</span>
       </button>
       <button class="close" id="pmCloseBtn">Закрыть</button>
     </div>
   </div>
 </div>
 
-<!-- CONFIRM MODAL -->
+<!-- ============================================================
+     CONFIRM MODAL
+     ============================================================ -->
 <div id="confirmModal" class="modal-backdrop hidden">
   <div class="modal-box">
     <div class="cm-body">
@@ -1149,13 +1578,15 @@ button { font-family: inherit; }
   </div>
 </div>
 
-<!-- PLAYLIST CREATE MODAL -->
+<!-- ============================================================
+     PLAYLIST CREATE MODAL
+     ============================================================ -->
 <div id="playlistModal" class="modal-backdrop hidden">
   <div class="modal-box wide">
     <div class="pl-modal-body">
       <div class="pl-modal-title">Новый плейлист</div>
       <label class="at-label" for="plNameInput">Название</label>
-      <input id="plNameInput" type="text" maxlength="60" class="at-input" placeholder="Например: Ночной драйв" style="margin-bottom: 14px;" />
+      <input id="plNameInput" type="text" maxlength="60" class="at-input" placeholder="Например: Ночной драйв" style="margin-bottom: 12px;" />
       <label class="at-label">Обложка</label>
       <div class="pl-cover-picker" id="plCoverPicker"></div>
       <div class="pl-modal-actions">
@@ -1166,14 +1597,16 @@ button { font-family: inherit; }
   </div>
 </div>
 
-<!-- PLAYLIST PICK MODAL -->
+<!-- ============================================================
+     PLAYLIST PICK MODAL
+     ============================================================ -->
 <div id="playlistPickModal" class="modal-backdrop hidden">
   <div class="modal-box wide">
-    <div class="pl-modal-body" style="padding-bottom: 8px;">
-      <div class="pl-modal-title" id="plPickTitle">Добавить в плейлист</div>
+    <div class="pl-modal-body" style="padding-bottom: 6px;">
+      <div class="pl-modal-title">Добавить в плейлист</div>
     </div>
     <div class="pl-pick-list" id="plPickList"></div>
-    <div style="padding: 0 16px 16px;">
+    <div style="padding: 0 14px 14px;">
       <button class="auth-guest" id="plPickCreateBtn" type="button">
         <svg class="icon"><use href="#i-plus"/></svg>
         <span>Создать новый плейлист</span>
@@ -1182,9 +1615,14 @@ button { font-family: inherit; }
   </div>
 </div>
 
-<!-- TOAST -->
+<!-- ============================================================
+     TOAST
+     ============================================================ -->
 <div id="toastContainer"></div>
 
+<!-- ============================================================
+     SCRIPT
+     ============================================================ -->
 <script type="module">
 /* ============================================================
    FIREBASE
@@ -1204,7 +1642,6 @@ import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.2/fireba
 import {
   getAuth, onAuthStateChanged, createUserWithEmailAndPassword,
   signInWithEmailAndPassword, signOut, updateProfile,
-  deleteUser,
 } from 'https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js';
 import {
   getDatabase, ref, set, get, push, remove,
@@ -1224,11 +1661,6 @@ const WAVE_MOODS = [
   { key: 'phonk',  label: 'Фонк',    icon: 'i-waveform' },
   { key: 'night',  label: 'Ночной драйв', icon: 'i-city' },
 ];
-const WAVE_CHARS = [
-  { key: 'any',     label: 'Незнакомое', icon: 'i-sparkle' },
-  { key: 'liked',   label: 'Любимое',    icon: 'i-heart' },
-  { key: 'popular', label: 'Популярное', icon: 'i-trend' },
-];
 const THEMES = [
   { key: 'cyber',    name: 'Графит-индиго',   swatch: 'linear-gradient(135deg, #8B5CF6, #A78BFA, #2A2542)' },
   { key: 'lavender', name: 'Лавандовый день', swatch: 'linear-gradient(135deg, #EDE9FE, #C4B5FD, #7C3AED)' },
@@ -1238,16 +1670,16 @@ const THEMES = [
 const EQ_FREQUENCIES = [60, 230, 910, 3600, 14000];
 const EQ_LABELS = ['60', '230', '910', '3.6k', '14k'];
 const EQ_PRESETS = {
-  flat:      [0, 0, 0, 0, 0],
-  megabass:  [10, 6, 0, -2, -2],
-  vocal:     [-3, 0, 5, 6, 3],
-  club:      [6, 3, 0, 3, 5],
-  phonk:     [9, 5, -2, 3, 6],
+  flat:     [0, 0, 0, 0, 0],
+  megabass: [10, 6, 0, -2, -2],
+  vocal:    [-3, 0, 5, 6, 3],
+  club:     [6, 3, 0, 3, 5],
+  phonk:    [9, 5, -2, 3, 6],
 };
 const EQ_PRESET_NAMES = {
   flat: 'Ровный',
-  megabass: 'Мега-бас / Фонк',
-  vocal: 'Кристальный вокал',
+  megabass: 'Мега-бас',
+  vocal: 'Вокал',
   club: 'Клуб',
   phonk: 'Фонк',
 };
@@ -1263,14 +1695,14 @@ const PLAYLIST_COVERS = [
   'linear-gradient(135deg, #8B5CF6, #10B981)',
 ];
 const GENRES = [
-  { key: 'all',    label: 'Все',          icon: 'i-grid' },
-  { key: 'rap',    label: 'Рэп',          icon: 'i-mic' },
-  { key: 'phonk',  label: 'Фонк',         icon: 'i-waveform' },
-  { key: 'energy', label: 'Энергия',      icon: 'i-lightning' },
-  { key: 'chill',  label: 'Чилл',         icon: 'i-moon' },
-  { key: 'night',  label: 'Ночной драйв', icon: 'i-city' },
-  { key: 'pop',    label: 'Поп',          icon: 'i-note' },
-  { key: 'beats',  label: 'Биты',         icon: 'i-drums' },
+  { key: 'all',    label: 'Все',      icon: 'i-grid' },
+  { key: 'rap',    label: 'Рэп',      icon: 'i-mic' },
+  { key: 'phonk',  label: 'Фонк',     icon: 'i-waveform' },
+  { key: 'energy', label: 'Энергия',  icon: 'i-lightning' },
+  { key: 'chill',  label: 'Чилл',     icon: 'i-moon' },
+  { key: 'night',  label: 'Ночной',   icon: 'i-city' },
+  { key: 'pop',    label: 'Поп',      icon: 'i-note' },
+  { key: 'beats',  label: 'Биты',     icon: 'i-drums' },
 ];
 
 /* ============================================================
@@ -1292,22 +1724,20 @@ const state = {
   user: null, authUser: null, guest: false,
   tracks: [], localTracks: [], recentIds: [],
   playlists: { liked: {}, sport: {}, work: {}, retro: {} },
-  customPlaylists: [],   // [{id, name, cover, trackIds:[]}]
-  markers: {},           // { trackId: [sec, ...] }
+  customPlaylists: [],
+  markers: {},
   theme: 'cyber',
   isAdmin: false,
 
   music: {
     currentTrack: null, currentTracks: [], currentIndex: -1,
-    playing: false, shuffle: false, repeat: false, isWave: false,
-    waveMood: 'energy', waveChar: 'any',
+    playing: false, shuffle: false, repeat: false,
+    waveMood: 'energy',
     eqPreset: 'flat', eqGains: [0, 0, 0, 0, 0],
     fx: 'original', playbackRate: 1,
     seeking: false,
     bassSensitivity: 1,
-    waveStyle: 'neon',
     sleepTimerEnd: null, sleepTimerInterval: null,
-    carMode: false,
   },
 
   audioCtx: null, audioEl: null,
@@ -1317,10 +1747,14 @@ const state = {
   panner: null, pannerLfo: null, pannerLfoGain: null,
   fallbackOsc: null, fallbackGain: null, fallbackActive: false,
   crosstalkFailed: false,
+
+  // Оптимизация рендера
   vizAnimId: null,
   bassAvg: 0, bassTarget: 0,
   bassHistory: [], bassKick: 0,
-  waveOpen: false,
+  rafRunning: false,
+  currentView: 'home',
+  waveVisible: false,
   sectionStack: [],
 };
 
@@ -1336,8 +1770,8 @@ function showToast(msg, type = 'info') {
   setTimeout(() => {
     toast.classList.remove('toast-enter');
     toast.classList.add('toast-leave');
-    setTimeout(() => toast.remove(), 300);
-  }, 2400);
+    setTimeout(() => toast.remove(), 250);
+  }, 2200);
 }
 function showConfirmModal(title, message, opts = {}) {
   return new Promise((resolve) => {
@@ -1360,6 +1794,7 @@ function showAuthScreen() {
   $('#authScreen').classList.remove('hidden');
   $('#appShell').classList.remove('visible');
   $('#appShell').style.display = 'none';
+  stopRaf();
 }
 function showAppScreen() {
   $('#authScreen').classList.add('hidden');
@@ -1379,7 +1814,7 @@ function switchAuthTab(tab) {
   $('#loginForm').classList.toggle('hidden', !isLogin);
   $('#registerForm').classList.toggle('hidden', isLogin);
   $('#authTitle').textContent = isLogin ? 'С возвращением' : 'Создать аккаунт';
-  $('#authSubtitle').textContent = isLogin ? 'Войдите, чтобы слушать музыку' : 'Придумайте юзернейм и пароль';
+  $('#authSubtitle').textContent = isLogin ? 'Войдите, чтобы слушать' : 'Придумайте юзернейм и пароль';
 }
 $$('[data-toggle-pass]').forEach((btn) => {
   btn.addEventListener('click', () => {
@@ -1402,7 +1837,7 @@ $('#loginForm').addEventListener('submit', async (e) => {
 });
 function showLoginError(msg) {
   const el = $('#loginError'); el.textContent = msg; el.classList.add('show');
-  setTimeout(() => el.classList.remove('show'), 4000);
+  setTimeout(() => el.classList.remove('show'), 3500);
 }
 $('#registerForm').addEventListener('submit', async (e) => {
   e.preventDefault();
@@ -1410,26 +1845,26 @@ $('#registerForm').addEventListener('submit', async (e) => {
   const displayName = $('#regDisplayName').value.trim();
   const password = $('#regPassword').value;
   if (!username) return showRegError('Введите юзернейм');
-  if (!/^[a-z0-9_]{3,20}$/.test(username)) return showRegError('Юзернейм: 3–20 символов, латиница/цифры/_');
+  if (!/^[a-z0-9_]{3,20}$/.test(username)) return showRegError('3–20 символов, латиница/цифры/_');
   if (!displayName) return showRegError('Введите имя');
   if (password.length < 6) return showRegError('Пароль минимум 6 символов');
   const email = `${username}@zingoll.com`;
   try {
     const unameSnap = await get(ref(db, `usernames/${username}`));
-    if (unameSnap.exists()) return showRegError('Этот юзернейм уже занят');
+    if (unameSnap.exists()) return showRegError('Юзернейм занят');
     const cred = await createUserWithEmailAndPassword(auth, email, password);
     const uid = cred.user.uid;
     await updateProfile(cred.user, { displayName });
     await set(ref(db, `users/${uid}`), { uid, username, displayName, createdAt: Date.now(), playlists: { liked: {}, sport: {}, work: {}, retro: {} } });
     await set(ref(db, `usernames/${username}`), uid);
   } catch (err) {
-    if (err.code === 'auth/email-already-in-use') showRegError('Этот юзернейм уже занят');
-    else showRegError('Ошибка регистрации: ' + (err.message || err.code));
+    if (err.code === 'auth/email-already-in-use') showRegError('Юзернейм занят');
+    else showRegError('Ошибка: ' + (err.message || err.code));
   }
 });
 function showRegError(msg) {
   const el = $('#regError'); el.textContent = msg; el.classList.add('show');
-  setTimeout(() => el.classList.remove('show'), 4000);
+  setTimeout(() => el.classList.remove('show'), 3500);
 }
 $('#guestBtn').addEventListener('click', async () => {
   state.guest = true;
@@ -1472,18 +1907,12 @@ async function bootstrapUser(user) {
    LOCALSTORAGE
    ============================================================ */
 function loadLocalData() {
-  try {
-    const pl = localStorage.getItem('zingoll_playlists');
-    if (pl) state.customPlaylists = JSON.parse(pl);
-  } catch { state.customPlaylists = []; }
-  try {
-    const mk = localStorage.getItem('zingoll_markers');
-    if (mk) state.markers = JSON.parse(mk);
-  } catch { state.markers = {}; }
-  try {
-    const raw = localStorage.getItem('zingoll_recent');
-    state.recentIds = raw ? JSON.parse(raw) : [];
-  } catch { state.recentIds = []; }
+  try { const pl = localStorage.getItem('zingoll_playlists'); if (pl) state.customPlaylists = JSON.parse(pl); }
+  catch { state.customPlaylists = []; }
+  try { const mk = localStorage.getItem('zingoll_markers'); if (mk) state.markers = JSON.parse(mk); }
+  catch { state.markers = {}; }
+  try { const raw = localStorage.getItem('zingoll_recent'); state.recentIds = raw ? JSON.parse(raw) : []; }
+  catch { state.recentIds = []; }
   try {
     const liked = localStorage.getItem('zingoll_liked');
     if (liked) {
@@ -1492,19 +1921,13 @@ function loadLocalData() {
       arr.forEach((id) => { state.playlists.liked[id] = true; });
     }
   } catch {}
+  try { const th = localStorage.getItem('zingoll_theme'); if (th) { state.theme = th; applyTheme(th); } } catch {}
 }
-function savePlaylists() {
-  try { localStorage.setItem('zingoll_playlists', JSON.stringify(state.customPlaylists)); } catch {}
-}
-function saveMarkers() {
-  try { localStorage.setItem('zingoll_markers', JSON.stringify(state.markers)); } catch {}
-}
-function saveRecent() {
-  try { localStorage.setItem('zingoll_recent', JSON.stringify(state.recentIds.slice(0, 10))); } catch {}
-}
-function saveLiked() {
-  try { localStorage.setItem('zingoll_liked', JSON.stringify(Object.keys(state.playlists.liked || {}))); } catch {}
-}
+function savePlaylists() { try { localStorage.setItem('zingoll_playlists', JSON.stringify(state.customPlaylists)); } catch {} }
+function saveMarkers() { try { localStorage.setItem('zingoll_markers', JSON.stringify(state.markers)); } catch {} }
+function saveRecent() { try { localStorage.setItem('zingoll_recent', JSON.stringify(state.recentIds.slice(0, 10))); } catch {} }
+function saveLiked() { try { localStorage.setItem('zingoll_liked', JSON.stringify(Object.keys(state.playlists.liked || {}))); } catch {} }
+function saveTheme(key) { try { localStorage.setItem('zingoll_theme', key); } catch {} }
 
 /* ============================================================
    ИНИЦИАЛИЗАЦИЯ
@@ -1513,36 +1936,28 @@ async function initApp() {
   loadLocalData();
   await loadTracks();
   initWebAudio();
-  buildWaveChips();
-  renderCollections();
+  buildWaveMoodChips();
+  renderQuickCards();
   renderHomePlaylists();
   renderAllTracks();
-  renderRecentTracks();
   renderLocalTracks();
   renderGenreGrid();
   renderEQPresets();
   renderEQBands();
   renderThemeGrid();
-  renderWaveStyleRow();
   renderPlaylistCoverPicker();
+  renderAdminPanel();
   updateProfileButton();
   updateGreeting();
-  $('#adminAddTrackBtn').classList.toggle('hidden', !state.isAdmin);
   initWaveCanvas();
   bindScrubber();
   bindSettings();
   bindModals();
-  startVisualizer();
+  // Не запускаем rAF до открытия вкладки Волна/старта воспроизведения
 }
 async function loadTracks() {
   const snap = await get(ref(db, 'music_tracks'));
   state.tracks = snap.exists() ? Object.entries(snap.val()).map(([id, t]) => ({ id, ...t })) : [];
-}
-function pushRecent(id) {
-  if (!id) return;
-  state.recentIds = [id, ...state.recentIds.filter((x) => x !== id)].slice(0, 10);
-  saveRecent();
-  renderRecentTracks();
 }
 
 /* ============================================================
@@ -1574,7 +1989,6 @@ function initWebAudio() {
     state.convolver.buffer = makeReverbImpulse(ctx, 2.4, 2.2);
     state.masterGain = ctx.createGain(); state.masterGain.gain.value = 0.9;
 
-    // 8D panner
     state.panner = ctx.createStereoPanner();
     state.panner.pan.value = 0;
     state.pannerLfo = ctx.createOscillator();
@@ -1620,13 +2034,12 @@ function connectAudioElement(audioEl) {
     state.sourceNode.connect(state.eqFilters[0]);
     state.crosstalkFailed = false;
   } catch (e) {
-    console.warn('connectAudioElement failed — CORS? Using fallback', e);
+    console.warn('CORS? Using fallback', e);
     state.crosstalkFailed = true;
     enableFallbackSynth();
   }
 }
 
-// Синтетический fallback — если CORS блокирует анализ реального аудио
 function enableFallbackSynth() {
   if (state.fallbackActive || !state.audioCtx) return;
   try {
@@ -1642,14 +2055,12 @@ function enableFallbackSynth() {
     state.fallbackOsc = osc;
     state.fallbackGain = gain;
     state.fallbackActive = true;
-  } catch (e) { console.warn('fallback synth failed', e); }
+  } catch (e) { console.warn('fallback failed', e); }
 }
-
 function pulseFallback(active) {
   if (!state.fallbackActive || !state.fallbackGain || !state.audioCtx) return;
   const now = state.audioCtx.currentTime;
   if (active) {
-    // Ритм 120 BPM: каждые 0.5 с — короткий импульс баса
     const beatPhase = (now % 0.5) / 0.5;
     const env = Math.max(0, 1 - beatPhase * 2.5);
     state.fallbackGain.gain.setTargetAtTime(env * 0.4, now, 0.01);
@@ -1659,7 +2070,7 @@ function pulseFallback(active) {
 }
 
 /* ============================================================
-   ЭФФЕКТЫ ГОЛОСА (включая 8D)
+   ЭФФЕКТЫ ЗВУКА
    ============================================================ */
 function applyFx(mode) {
   state.music.fx = mode;
@@ -1685,7 +2096,6 @@ function applyFx(mode) {
   if (state.eqFilters) gains.forEach((g, i) => { if (state.eqFilters[i]) state.eqFilters[i].gain.value = g; });
 
   $$('.fx-btn').forEach((b) => b.classList.toggle('active', b.dataset.fx === mode));
-  $$('.wf-fx-btn').forEach((b) => b.classList.toggle('active', b.dataset.fx === mode));
   updateSpeedUI();
 }
 function setPlaybackRate(rate) {
@@ -1707,226 +2117,173 @@ function updateSpeedUI() {
 }
 
 /* ============================================================
-   CANVAS WAVE — 3 СТИЛЯ
+   CANVAS WAVE — ОПТИМИЗИРОВАННАЯ (12 линий, БЕЗ shadowBlur)
    ============================================================ */
 let waveCanvas = null, waveCtx = null;
-let wavePreviewCanvas = null, wavePreviewCtx = null;
-let carCanvas = null, carCtx = null;
 
 function initWaveCanvas() {
-  waveCanvas = $('#wfCanvas');
-  if (waveCanvas) waveCtx = waveCanvas.getContext('2d');
-  wavePreviewCanvas = $('#wavePreviewCanvas');
-  if (wavePreviewCanvas) wavePreviewCtx = wavePreviewCanvas.getContext('2d');
-  carCanvas = $('#carCanvas');
-  if (carCanvas) carCtx = carCanvas.getContext('2d');
-  resizeWaveCanvas(); resizeWavePreviewCanvas(); resizeCarCanvas();
-  window.addEventListener('resize', () => { resizeWaveCanvas(); resizeWavePreviewCanvas(); resizeCarCanvas(); });
+  waveCanvas = $('#waveCanvas');
+  if (!waveCanvas) return;
+  waveCtx = waveCanvas.getContext('2d', { alpha: true });
+  resizeWaveCanvas();
+  window.addEventListener('resize', resizeWaveCanvas);
 }
-function resizeCanvasCommon(canvas) {
-  if (!canvas) return;
-  const rect = canvas.getBoundingClientRect();
-  const dpr = Math.min(window.devicePixelRatio || 1, 2);
-  canvas.width = Math.max(1, Math.round(rect.width * dpr));
-  canvas.height = Math.max(1, Math.round(rect.height * dpr));
-}
-function resizeWaveCanvas() { resizeCanvasCommon(waveCanvas); }
-function resizeWavePreviewCanvas() { resizeCanvasCommon(wavePreviewCanvas); }
-function resizeCarCanvas() { resizeCanvasCommon(carCanvas); }
 
-function drawWaveRing(ctx, canvas, time, bass, mids, kick, isPreview) {
-  const W = canvas.width, H = canvas.height;
+function resizeWaveCanvas() {
+  if (!waveCanvas) return;
+  const rect = waveCanvas.getBoundingClientRect();
+  if (rect.width === 0) return;
+  // ОГРАНИЧЕНИЕ: DPR не выше 1.5, размер не более 320x320
+  const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+  const size = Math.min(Math.round(rect.width * dpr), 320);
+  waveCanvas.width = size;
+  waveCanvas.height = size;
+}
+
+function drawWave(time, bass, kick) {
+  if (!waveCtx || !waveCanvas) return;
+  const W = waveCanvas.width, H = waveCanvas.height;
   const cx = W / 2, cy = H / 2;
-  const baseR = Math.min(W, H) * (isPreview ? 0.34 : 0.36);
-  const maxAmp = Math.min(W, H) * (isPreview ? 0.07 : 0.14);
-  const style = state.music.waveStyle;
+  const baseR = Math.min(W, H) * 0.34;
+  const maxAmp = Math.min(W, H) * 0.12;
 
-  ctx.clearRect(0, 0, W, H);
-  ctx.globalCompositeOperation = 'lighter';
+  // Очистка
+  waveCtx.clearRect(0, 0, W, H);
+  waveCtx.globalCompositeOperation = 'lighter';
 
-  const kickR = 1 + kick * 0.22;
-  const kickAmp = 1 + kick * 2.5;     // ЖЁСТКО: амплитуда ×2.5 при ударе
-  const kickGlow = kick * 30;
-  const shake = kick * 3.0;
-  const shakeX = Math.sin(time * 47) * shake;
-  const shakeY = Math.cos(time * 53) * shake;
+  const kickR = 1 + kick * 0.18;
+  const kickAmp = 1 + kick * 2.0;
 
-  ctx.save();
-  ctx.translate(shakeX, shakeY);
-
-  const grad = ctx.createLinearGradient(0, 0, W, H);
+  const grad = waveCtx.createLinearGradient(0, 0, W, H);
   grad.addColorStop(0, '#06B6D4');
   grad.addColorStop(0.5, '#8B5CF6');
   grad.addColorStop(1, '#EC4899');
 
-  if (style === 'pulsar') {
-    // Пульсар: концентрические окружности с волновой модуляцией
-    const LAYERS = isPreview ? 12 : 20;
-    for (let layer = 0; layer < LAYERS; layer++) {
-      const layerT = layer / (LAYERS - 1);
-      const r = baseR * (0.4 + layerT * 0.6) * kickR + Math.sin(time * 3 + layerT * 6) * maxAmp * 0.4 * (0.5 + mids) * kickAmp;
-      ctx.beginPath();
-      ctx.arc(cx, cy, Math.max(4, r), 0, Math.PI * 2);
-      ctx.strokeStyle = grad;
-      ctx.globalAlpha = Math.min(1, 0.10 + layerT * 0.2 + bass * 0.2 + kick * 0.3);
-      ctx.lineWidth = 1.4 + layerT * 0.6 + kick * 1.2;
-      ctx.shadowBlur = 8 + bass * 18 + kickGlow;
-      ctx.shadowColor = layerT < 0.5 ? '#8B5CF6' : '#EC4899';
-      ctx.stroke();
+  // 12 линий — достаточно для красоты и дёшево для GPU
+  const LAYERS = 12;
+  const POINTS = 48; // было 160 — уменьшено в 3.3 раза
+
+  for (let layer = 0; layer < LAYERS; layer++) {
+    const layerT = layer / (LAYERS - 1);
+    const phase = layerT * Math.PI * 2;
+    const radiusBase = baseR * (0.55 + layerT * 0.55) * kickR;
+
+    waveCtx.beginPath();
+    for (let i = 0; i <= POINTS; i++) {
+      const a = (i / POINTS) * Math.PI * 2;
+      const wave1 = Math.sin(a * 3 + time * 1.2 + phase) * 0.5;
+      const wave2 = Math.sin(a * 5 - time * 0.9 + phase * 1.7) * 0.3;
+      const deform = (wave1 + wave2) * (0.6 + bass * 0.9) * kickAmp;
+      const r = radiusBase + deform * maxAmp;
+      const x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r;
+      if (i === 0) waveCtx.moveTo(x, y); else waveCtx.lineTo(x, y);
     }
-  } else if (style === 'spectrum') {
-    // Спектр-кольцо: радиальные столбики от центра
-    const N = isPreview ? 48 : 80;
-    const data = new Uint8Array(state.analyser ? state.analyser.frequencyBinCount : 64);
-    if (state.analyser && state.music.playing) state.analyser.getByteFrequencyData(data);
-    for (let i = 0; i < N; i++) {
-      const a = (i / N) * Math.PI * 2;
-      const bin = Math.floor((i / N) * data.length);
-      const v = (data[bin] || 0) / 255;
-      const r1 = baseR * 0.45 * kickR;
-      const r2 = r1 + maxAmp * (0.3 + v * 2.2 * kickAmp);
-      const x1 = cx + Math.cos(a) * r1, y1 = cy + Math.sin(a) * r1;
-      const x2 = cx + Math.cos(a) * r2, y2 = cy + Math.sin(a) * r2;
-      ctx.beginPath();
-      ctx.moveTo(x1, y1); ctx.lineTo(x2, y2);
-      ctx.strokeStyle = grad;
-      ctx.globalAlpha = Math.min(1, 0.4 + v * 0.5 + kick * 0.4);
-      ctx.lineWidth = 1.5 + v * 2 + kick * 1.5;
-      ctx.shadowBlur = 8 + kickGlow;
-      ctx.shadowColor = '#8B5CF6';
-      ctx.stroke();
-    }
-  } else {
-    // Неоновая сетка (по умолчанию) — многослойные контурные линии
-    const LAYERS = isPreview ? 18 : 30;
-    const POINTS = isPreview ? 96 : 160;
-    for (let layer = 0; layer < LAYERS; layer++) {
-      const layerT = layer / (LAYERS - 1);
-      const phase = layerT * Math.PI * 2;
-      const radiusBase = baseR * (0.55 + layerT * 0.45) * kickR;
-      ctx.beginPath();
-      for (let i = 0; i <= POINTS; i++) {
-        const a = (i / POINTS) * Math.PI * 2;
-        const wave1 = Math.sin(a * 3 + time * 1.2 + phase) * 0.5;
-        const wave2 = Math.sin(a * 5 - time * 0.9 + phase * 1.7) * 0.3;
-        const wave3 = Math.sin(a * 8 + time * 1.6 + layerT * 4) * 0.2;
-        const deform = (wave1 + wave2 + wave3) * (0.6 + mids * 0.9) * kickAmp;
-        const r = radiusBase + deform * maxAmp;
-        const x = cx + Math.cos(a) * r, y = cy + Math.sin(a) * r;
-        if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
-      }
-      ctx.closePath();
-      ctx.strokeStyle = grad;
-      ctx.globalAlpha = Math.min(1, 0.10 + layerT * 0.18 + bass * 0.15 + kick * 0.3);
-      ctx.lineWidth = (isPreview ? 1.0 : 1.4) + layerT * 0.4 + kick * 1.0;
-      ctx.shadowBlur = (isPreview ? 4 : 8) + bass * 18 + kickGlow;
-      ctx.shadowColor = layerT < 0.5 ? '#8B5CF6' : '#EC4899';
-      ctx.stroke();
-    }
+    waveCtx.closePath();
+    // Полупрозрачные линии с аддитивным наложением — без shadowBlur
+    waveCtx.strokeStyle = grad;
+    waveCtx.globalAlpha = 0.14 + layerT * 0.16 + kick * 0.3;
+    waveCtx.lineWidth = 1.6 + layerT * 0.6 + kick * 0.8;
+    waveCtx.stroke();
   }
 
-  // Центральное свечение
+  // Центральное свечение — статичное (без shadowBlur)
   const glowR = baseR * (0.35 + bass * 0.15 + kick * 0.18);
-  const glow = ctx.createRadialGradient(cx, cy, 0, cx, cy, glowR);
-  glow.addColorStop(0, `rgba(139, 92, 246, ${0.18 + bass * 0.25 + kick * 0.35})`);
+  const glow = waveCtx.createRadialGradient(cx, cy, 0, cx, cy, glowR);
+  glow.addColorStop(0, `rgba(139, 92, 246, ${0.15 + bass * 0.2 + kick * 0.3})`);
   glow.addColorStop(1, 'rgba(139, 92, 246, 0)');
-  ctx.globalAlpha = 1; ctx.shadowBlur = 0;
-  ctx.fillStyle = glow;
-  ctx.beginPath(); ctx.arc(cx, cy, glowR, 0, Math.PI * 2); ctx.fill();
-  ctx.restore();
-  ctx.globalCompositeOperation = 'source-over';
+  waveCtx.globalAlpha = 1;
+  waveCtx.fillStyle = glow;
+  waveCtx.beginPath();
+  waveCtx.arc(cx, cy, glowR, 0, Math.PI * 2);
+  waveCtx.fill();
+
+  waveCtx.globalCompositeOperation = 'source-over';
 }
 
 /* ============================================================
-   ВИЗУАЛИЗАТОР + ЖЁСТКИЙ BASS-ДЕТЕКТОР
+   ВИЗУАЛИЗАТОР + ЖЁСТКИЙ BASS-ДЕТЕКТОР (с паузой на неактивности)
    ============================================================ */
-function startVisualizer() {
-  if (state.vizAnimId) return;
+function startRaf() {
+  if (state.rafRunning) return;
+  state.rafRunning = true;
+  state.vizAnimId = requestAnimationFrame(tick);
+}
+function stopRaf() {
+  state.rafRunning = false;
+  if (state.vizAnimId) {
+    cancelAnimationFrame(state.vizAnimId);
+    state.vizAnimId = null;
+  }
+}
+
+function tick() {
+  if (!state.rafRunning) return;
+  state.vizAnimId = requestAnimationFrame(tick);
+
+  const time = performance.now() / 1000;
   const data = new Uint8Array(state.analyser ? state.analyser.frequencyBinCount : 64);
 
-  const loop = () => {
-    state.vizAnimId = requestAnimationFrame(loop);
-    const time = performance.now() / 1000;
+  let bass = 0;
+  if (state.analyser && state.music.playing) {
+    state.analyser.getByteFrequencyData(data);
 
-    let bass = 0, mids = 0;
-    if (state.analyser && state.music.playing) {
-      state.analyser.getByteFrequencyData(data);
+    // Первые 5 бинов — суб-бас
+    let bs = 0;
+    for (let i = 0; i < 5; i++) bs += (data[i] || 0);
+    const bassRaw = bs / (5 * 255);
 
-      // СУБ-БАС: первые 5 бинов (20-100 Гц)
-      let bs = 0;
-      for (let i = 0; i < 5; i++) bs += (data[i] || 0);
-      const bassRaw = bs / (5 * 255);
-
-      // Если CORS не даёт данных — fallback пульсирует
-      if (bassRaw < 0.001 && state.crosstalkFailed) {
-        pulseFallback(true);
-        bass = 0;
-      } else {
-        pulseFallback(false);
-        bass = bassRaw;
-      }
-
-      // Средние для деформации
-      let ms = 0;
-      for (let i = 5; i < 30; i++) ms += (data[i] || 0);
-      mids = ms / (25 * 255);
+    if (bassRaw < 0.001 && state.crosstalkFailed) {
+      pulseFallback(true);
+      bass = 0;
+    } else {
+      pulseFallback(false);
+      bass = bassRaw;
     }
+  } else {
+    pulseFallback(false);
+  }
 
-    state.bassTarget = bass;
-    state.bassAvg = state.bassAvg * 0.82 + state.bassTarget * 0.18;
+  state.bassTarget = bass;
+  state.bassAvg = state.bassAvg * 0.82 + state.bassTarget * 0.18;
 
-    // Скользящее среднее за 15 кадров
-    state.bassHistory.push(bass);
-    if (state.bassHistory.length > 15) state.bassHistory.shift();
-    const avgBass = state.bassHistory.reduce((a, b) => a + b, 0) / state.bassHistory.length;
+  // Скользящее среднее за 15 кадров
+  state.bassHistory.push(bass);
+  if (state.bassHistory.length > 15) state.bassHistory.shift();
+  const avgBass = state.bassHistory.reduce((a, b) => a + b, 0) / state.bassHistory.length;
 
-    // BASS BEAT DETECTOR: bass > avg * 1.18 → kick = 1.0
-    if (bass > avgBass * 1.18 && bass > 0.15) {
-      state.bassKick = 1.0;
-    }
-    state.bassKick *= 0.84;
+  // Резкий удар
+  if (bass > avgBass * 1.18 && bass > 0.15) state.bassKick = 1.0;
+  state.bassKick *= 0.84;
 
-    // Чувствительность
-    const sens = state.music.bassSensitivity || 1;
-    const kick = Math.min(1, state.bassKick * sens);
+  const sens = state.music.bassSensitivity || 1;
+  const kick = Math.min(1, state.bassKick * sens);
 
-    // Обложка пружинит
-    const cover = $('#wfCenterCover');
-    if (cover) {
-      const scale = 1 + kick * 0.08;
-      cover.style.transform = `scale(${scale.toFixed(4)})`;
-    }
-    const carCover = $('#carCover');
-    if (carCover) {
-      const scale = 1 + kick * 0.08;
-      carCover.style.transform = `scale(${scale.toFixed(4)})`;
-    }
+  // Пружина обложки
+  const cover = $('#waveCover');
+  if (cover) cover.style.transform = `scale(${(1 + kick * 0.07).toFixed(3)})`;
 
-    // Отрисовка
-    if (waveCtx && waveCanvas) drawWaveRing(waveCtx, waveCanvas, time, state.bassAvg, mids, kick, false);
-    if (wavePreviewCtx && wavePreviewCanvas) drawWaveRing(wavePreviewCtx, wavePreviewCanvas, time, state.bassAvg, mids, kick * 0.5, true);
-    if (carCtx && carCanvas && state.music.carMode) drawWaveRing(carCtx, carCanvas, time, state.bassAvg, mids, kick, false);
-
-    // Живой эквалайзер в настройках
+  // Рисуем только если вкладка Волна видна
+  if (state.waveVisible) {
+    drawWave(time, state.bassAvg, kick);
+    // Эквалайзер в настройках
     updateEQVisualizer(data);
-  };
-  loop();
+  }
 }
 
 function updateEQVisualizer(data) {
   const bars = $$('#eqVisualizer .eq-bar');
   if (!bars.length) return;
   if (!state.analyser || !state.music.playing) {
-    bars.forEach((b) => { b.style.height = '10%'; });
+    for (let i = 0; i < bars.length; i++) bars[i].style.height = '10%';
     return;
   }
   const step = Math.floor(data.length / bars.length);
-  bars.forEach((b, i) => {
+  for (let i = 0; i < bars.length; i++) {
     let sum = 0;
     for (let j = 0; j < step; j++) sum += data[i * step + j] || 0;
     const v = sum / (step * 255);
-    b.style.height = Math.max(10, v * 100) + '%';
-  });
+    bars[i].style.height = Math.max(10, v * 100) + '%';
+  }
 }
 
 /* ============================================================
@@ -1935,7 +2292,6 @@ function updateEQVisualizer(data) {
 function ensureAudioEl() {
   if (state.audioEl) return state.audioEl;
   const el = new Audio();
-  // ВАЖНО: crossOrigin ДО src
   el.crossOrigin = 'anonymous';
   el.preload = 'metadata';
   state.audioEl = el;
@@ -1947,15 +2303,13 @@ function ensureAudioEl() {
   el.addEventListener('play', () => {
     state.music.playing = true;
     syncPlayButtons();
-    $('#waveFullscreen').classList.add('playing');
-    startVisualizer();
-    // ВАЖНО: resume AudioContext при каждом Play
     if (state.audioCtx && state.audioCtx.state === 'suspended') state.audioCtx.resume();
+    if (state.waveVisible) startRaf();
   });
   el.addEventListener('pause', () => {
     state.music.playing = false;
     syncPlayButtons();
-    $('#waveFullscreen').classList.remove('playing');
+    if (!state.waveVisible) stopRaf();
   });
   return el;
 }
@@ -1963,12 +2317,13 @@ function ensureAudioEl() {
 function onLoadedMetadata() {
   const el = state.audioEl; if (!el) return;
   const dur = isFinite(el.duration) ? el.duration : 0;
-  $('#wfDuration').textContent = formatTime(dur);
-  if (!state.music.seeking) { $('#wfScrubber').value = 0; updateScrubberFill(0); }
+  $('#waveDuration').textContent = formatTime(dur);
+  if (!state.music.seeking) { $('#waveScrubber').value = 0; updateScrubberFill(0); }
   renderMarkers();
 }
 function onTimeUpdate() {
   const el = state.audioEl; if (!el) return;
+  // Мини-плеер
   const fill = $('#miniProgressFill');
   if (fill) {
     const d = el.duration || 0, c = el.currentTime || 0;
@@ -1981,36 +2336,35 @@ function updateScrubberFromAudio() {
   const dur = isFinite(el.duration) ? el.duration : 0;
   const cur = el.currentTime || 0;
   const p = dur > 0 ? cur / dur : 0;
-  const slider = $('#wfScrubber');
+  const slider = $('#waveScrubber');
   if (slider) slider.value = Math.round(p * 1000);
   updateScrubberFill(p);
-  $('#wfCurrentTime').textContent = formatTime(cur);
-  $('#wfDuration').textContent = formatTime(dur);
+  $('#waveCurrentTime').textContent = formatTime(cur);
+  $('#waveDuration').textContent = formatTime(dur);
 }
 function updateScrubberFill(p) {
-  const track = $('#wfScrubberTrack');
+  const track = $('#waveScrubberTrack');
   if (track) track.style.setProperty('--p', String(Math.max(0, Math.min(1, p))));
 }
 function bindScrubber() {
-  const slider = $('#wfScrubber');
-  if (!slider) return;
+  const slider = $('#waveScrubber'); if (!slider) return;
   slider.addEventListener('pointerdown', () => { state.music.seeking = true; });
   slider.addEventListener('input', () => {
     const el = state.audioEl; if (!el) return;
     const dur = isFinite(el.duration) ? el.duration : 0;
     const p = Number(slider.value) / 1000;
     updateScrubberFill(p);
-    $('#wfCurrentTime').textContent = formatTime(dur * p);
+    $('#waveCurrentTime').textContent = formatTime(dur * p);
     if (dur > 0) el.currentTime = Math.max(0, Math.min(dur, dur * p));
   });
   const endSeek = () => { state.music.seeking = false; };
   slider.addEventListener('pointerup', endSeek);
   slider.addEventListener('pointercancel', endSeek);
   slider.addEventListener('change', () => { state.music.seeking = false; updateScrubberFromAudio(); });
-  const track = $('#wfScrubberTrack');
+  const track = $('#waveScrubberTrack');
   if (track) {
     track.addEventListener('pointerdown', (e) => {
-      if (e.target === slider || e.target.closest('.wf-marker')) return;
+      if (e.target === slider || e.target.closest('.wave-marker')) return;
       const rect = track.getBoundingClientRect();
       const x = (e.clientX - rect.left) / rect.width;
       const p = Math.max(0, Math.min(1, x));
@@ -2019,15 +2373,15 @@ function bindScrubber() {
         el.currentTime = el.duration * p;
         slider.value = Math.round(p * 1000);
         updateScrubberFill(p);
-        $('#wfCurrentTime').textContent = formatTime(el.duration * p);
+        $('#waveCurrentTime').textContent = formatTime(el.duration * p);
       }
     });
   }
 }
 
-/* МЕТКИ НА СКРАББЕРЕ */
+/* МЕТКИ */
 function renderMarkers() {
-  const box = $('#wfMarkers'); if (!box) return;
+  const box = $('#waveMarkers'); if (!box) return;
   const t = state.music.currentTrack;
   const el = state.audioEl;
   box.innerHTML = '';
@@ -2035,13 +2389,11 @@ function renderMarkers() {
   const list = state.markers[t.id] || [];
   list.forEach((sec, idx) => {
     const m = document.createElement('div');
-    m.className = 'wf-marker';
+    m.className = 'wave-marker';
     m.style.left = `${(sec / el.duration) * 100}%`;
-    m.title = `Перейти: ${formatTime(sec)} (клик — удалить)`;
     m.addEventListener('click', (e) => {
       e.stopPropagation();
       if (e.shiftKey || e.altKey) {
-        // Удалить метку
         state.markers[t.id] = list.filter((_, i) => i !== idx);
         saveMarkers(); renderMarkers();
         showToast('Метка удалена', 'info');
@@ -2054,29 +2406,13 @@ function renderMarkers() {
     box.appendChild(m);
   });
 }
-function addMarkerAtCurrent() {
-  const t = state.music.currentTrack; const el = state.audioEl;
-  if (!t || !el) return;
-  const sec = el.currentTime || 0;
-  if (!state.markers[t.id]) state.markers[t.id] = [];
-  if (state.markers[t.id].some((x) => Math.abs(x - sec) < 1)) {
-    showToast('Метка уже есть рядом', 'info');
-    return;
-  }
-  state.markers[t.id].push(sec);
-  saveMarkers();
-  renderMarkers();
-  showToast('Метка поставлена: ' + formatTime(sec), 'success');
-}
 
 function syncPlayButtons() {
   const iconId = state.music.playing ? 'i-pause' : 'i-play';
   const miniBtn = $('#miniPlayBtn');
   if (miniBtn) miniBtn.innerHTML = `<svg class="icon"><use href="#${iconId}"/></svg>`;
-  const wfBtn = $('#wfPlayBtn');
+  const wfBtn = $('#wavePlayBtn');
   if (wfBtn) wfBtn.innerHTML = `<svg class="icon"><use href="#${iconId}"/></svg>`;
-  const carBtn = $('#carPlayBtn');
-  if (carBtn) carBtn.innerHTML = `<svg class="icon"><use href="#${iconId}"/></svg>`;
 }
 
 function playTrack(track, contextList = null, index = -1) {
@@ -2087,22 +2423,20 @@ function playTrack(track, contextList = null, index = -1) {
   state.music.currentIndex = index >= 0 ? index : state.music.currentTracks.findIndex((t) => t.id === track.id);
 
   const src = track.audioUrl || track.url || track.src;
-  if (!src) { showToast('У трека нет аудио-источника', 'error'); return; }
+  if (!src) { showToast('Нет аудио-источника', 'error'); return; }
 
-  // ВАЖНО: crossOrigin уже установлен в ensureAudioEl; src назначаем после
   el.src = src;
-  el.play().catch(() => showToast('Не удалось воспроизвести трек', 'error'));
+  el.play().catch(() => showToast('Не удалось воспроизвести', 'error'));
 
   updateMiniPlayerUI(track);
-  updateWaveCenterUI(track);
+  updateWaveUI(track);
   highlightActiveTrack();
-  pushRecent(track.id);
 
-  const slider = $('#wfScrubber');
+  const slider = $('#waveScrubber');
   if (slider) slider.value = 0;
   updateScrubberFill(0);
-  $('#wfCurrentTime').textContent = '0:00';
-  $('#wfDuration').textContent = '0:00';
+  $('#waveCurrentTime').textContent = '0:00';
+  $('#waveDuration').textContent = '0:00';
   renderMarkers();
 
   if (state.audioCtx && state.audioCtx.state === 'suspended') state.audioCtx.resume();
@@ -2113,23 +2447,21 @@ function togglePlay() {
   const el = ensureAudioEl();
   if (!state.music.currentTrack) {
     if (state.tracks.length) playTrack(state.tracks[0], state.tracks, 0);
-    else showToast('Нет треков для воспроизведения', 'info');
+    else showToast('Нет треков', 'info');
     return;
   }
   if (state.audioCtx && state.audioCtx.state === 'suspended') state.audioCtx.resume();
   if (el.paused) el.play().catch(() => {}); else el.pause();
 }
 function playNext() {
-  const list = state.music.currentTracks;
-  if (!list.length) return;
+  const list = state.music.currentTracks; if (!list.length) return;
   let idx = state.music.currentIndex;
   if (state.music.shuffle) idx = Math.floor(Math.random() * list.length);
   else idx = (idx + 1) % list.length;
   playTrack(list[idx], list, idx);
 }
 function playPrev() {
-  const list = state.music.currentTracks;
-  if (!list.length) return;
+  const list = state.music.currentTracks; if (!list.length) return;
   let idx = state.music.currentIndex;
   if (state.music.shuffle) idx = Math.floor(Math.random() * list.length);
   else idx = (idx - 1 + list.length) % list.length;
@@ -2152,22 +2484,14 @@ function updateMiniPlayerUI(track) {
   $('#miniArtist').textContent = track.artist || '—';
   syncLikeButton();
 }
-function updateWaveCenterUI(track) {
-  const cover = $('#wfCenterCover');
+function updateWaveUI(track) {
+  const cover = $('#waveCover');
   if (cover) {
     if (track.cover) cover.innerHTML = `<img src="${escapeHtml(track.cover)}" alt="">`;
     else cover.innerHTML = svgIcon('i-note', 'icon');
   }
-  const title = $('#wfCenterTitle'); if (title) title.textContent = track.title || 'Без названия';
-  const artist = $('#wfCenterArtist'); if (artist) artist.textContent = track.artist || '—';
-  // Car mode
-  const carCover = $('#carCover');
-  if (carCover) {
-    if (track.cover) carCover.innerHTML = `<img src="${escapeHtml(track.cover)}" alt="">`;
-    else carCover.innerHTML = svgIcon('i-note', 'icon');
-  }
-  const ct = $('#carTitle'); if (ct) ct.textContent = track.title || 'Без названия';
-  const ca = $('#carArtist'); if (ca) ca.textContent = track.artist || '—';
+  const title = $('#waveTitle'); if (title) title.textContent = track.title || 'Без названия';
+  const artist = $('#waveArtist'); if (artist) artist.textContent = track.artist || '—';
 }
 function syncLikeButton() {
   const t = state.music.currentTrack; if (!t) return;
@@ -2185,121 +2509,94 @@ function highlightActiveTrack() {
 }
 
 /* ============================================================
-   РЕНДЕР: ПОДБОРКИ
+   БЫСТРЫЕ КАРТОЧКИ
    ============================================================ */
-function renderCollections() {
-  const row = $('#collectionsRow'); if (!row) return;
+function renderQuickCards() {
+  const quick = $('#quickRow'); if (!quick) return;
   const beatsCount = state.tracks.filter((t) => t.kind === 'beat').length;
-  const collections = [
-    { key: 'liked', name: 'Любимое', icon: 'i-heart', count: Object.keys(state.playlists.liked || {}).length },
-    { key: 'beats', name: 'Биты', icon: 'i-drums', count: beatsCount },
-    { key: 'sport', name: 'Спорт', icon: 'i-lightning', count: Object.keys(state.playlists.sport || {}).length },
-    { key: 'work', name: 'Работа', icon: 'i-mic', count: Object.keys(state.playlists.work || {}).length },
-    { key: 'retro', name: 'Ретро', icon: 'i-note', count: Object.keys(state.playlists.retro || {}).length },
-  ];
-  row.innerHTML = collections.map((c) => `
-    <div class="collection-card" data-collection="${c.key}">
-      <div class="collection-cover">${svgIcon(c.icon)}</div>
-      <div class="collection-info">
-        <div class="collection-name">${c.name}</div>
-        <div class="collection-count">${c.count} ${pluralTracks(c.count)}</div>
-      </div>
+  const likedCount = Object.keys(state.playlists.liked || {}).length;
+  const mixCount = state.tracks.length;
+
+  quick.innerHTML = `
+    <div class="quick-card" data-quick="mix">
+      <div class="quick-card-icon">${svgIcon('i-sparkle')}</div>
+      <div class="quick-card-label">Быстрый микс</div>
+      <div class="quick-card-count">${mixCount} ${pluralTracks(mixCount)}</div>
     </div>
-  `).join('');
-  row.querySelectorAll('.collection-card').forEach((el) => {
+    <div class="quick-card" data-quick="beats">
+      <div class="quick-card-icon">${svgIcon('i-drums')}</div>
+      <div class="quick-card-label">Биты</div>
+      <div class="quick-card-count">${beatsCount} ${pluralTracks(beatsCount)}</div>
+    </div>
+    <div class="quick-card" data-quick="liked">
+      <div class="quick-card-icon">${svgIcon('i-heart')}</div>
+      <div class="quick-card-label">Любимое</div>
+      <div class="quick-card-count">${likedCount} ${pluralTracks(likedCount)}</div>
+    </div>
+  `;
+  quick.querySelectorAll('.quick-card').forEach((el) => {
     el.addEventListener('click', () => {
-      const key = el.dataset.collection;
-      openCollectionSection(key);
+      const key = el.dataset.quick;
+      if (key === 'mix') openMixSection();
+      else if (key === 'beats') openBeatsSection();
+      else if (key === 'liked') openLikedSection();
     });
   });
 }
 
-function openCollectionSection(key) {
-  let title = 'Раздел';
-  let list = [];
-  if (key === 'liked') {
-    title = 'Любимое';
-    const ids = Object.keys(state.playlists.liked || {});
-    list = state.tracks.filter((t) => ids.includes(t.id));
-  } else if (key === 'beats') {
-    title = 'Биты';
-    list = state.tracks.filter((t) => t.kind === 'beat');
-  } else if (key === 'sport') { title = 'Спорт'; const ids = Object.keys(state.playlists.sport || {}); list = state.tracks.filter((t) => ids.includes(t.id)); }
-  else if (key === 'work') { title = 'Работа'; const ids = Object.keys(state.playlists.work || {}); list = state.tracks.filter((t) => ids.includes(t.id)); }
-  else if (key === 'retro') { title = 'Ретро'; const ids = Object.keys(state.playlists.retro || {}); list = state.tracks.filter((t) => ids.includes(t.id)); }
-  openSectionView(title, list, { backTarget: 'home' });
+function renderLibraryQuickCards() {
+  const quick = $('#libraryQuickRow'); if (!quick) return;
+  const beatsCount = state.tracks.filter((t) => t.kind === 'beat').length;
+  const likedCount = Object.keys(state.playlists.liked || {}).length;
+  quick.innerHTML = `
+    <div class="quick-card" data-quick="beats">
+      <div class="quick-card-icon">${svgIcon('i-drums')}</div>
+      <div class="quick-card-label">Биты</div>
+      <div class="quick-card-count">${beatsCount} ${pluralTracks(beatsCount)}</div>
+    </div>
+    <div class="quick-card" data-quick="liked">
+      <div class="quick-card-icon">${svgIcon('i-heart')}</div>
+      <div class="quick-card-label">Любимое</div>
+      <div class="quick-card-count">${likedCount} ${pluralTracks(likedCount)}</div>
+    </div>
+    <div class="quick-card" data-quick="local">
+      <div class="quick-card-icon">${svgIcon('i-upload')}</div>
+      <div class="quick-card-label">Мои файлы</div>
+      <div class="quick-card-count">${state.localTracks.length}</div>
+    </div>
+  `;
+  quick.querySelectorAll('.quick-card').forEach((el) => {
+    el.addEventListener('click', () => {
+      const key = el.dataset.quick;
+      if (key === 'beats') openBeatsSection();
+      else if (key === 'liked') openLikedSection();
+      else if (key === 'local') showToast('Загрузите файлы ниже', 'info');
+    });
+  });
 }
 
 /* ============================================================
-   УНИВЕРСАЛЬНЫЙ SECTION VIEW
+   ПОДБОРКИ / ПЛЕЙЛИСТЫ
    ============================================================ */
-function openSectionView(title, list, opts = {}) {
-  state.sectionStack.push({ from: opts.backTarget || 'home' });
-  $('#sectionTitle').textContent = title;
-  $('#sectionHeaderExtra').innerHTML = '';
-  renderTrackList($('#sectionTracksList'), list, 'Пока пусто.');
-  switchViewInternal('section');
-  highlightActiveTrack();
+function renderHomePlaylists() {
+  renderPlaylistsRow($('#homePlaylistsRow'));
 }
-function openPlaylistSection(plId) {
-  const pl = state.customPlaylists.find((p) => p.id === plId);
-  if (!pl) return;
-  const list = pl.trackIds.map((id) => state.tracks.find((t) => t.id === id) || state.localTracks.find((t) => t.id === id)).filter(Boolean);
-  const headerExtra = document.createElement('div');
-  headerExtra.className = 'playlist-header';
-  headerExtra.innerHTML = `
-    <div class="playlist-cover" style="background: ${pl.cover || 'linear-gradient(135deg, #8B5CF6, #EC4899)'};">
-      ${pl.coverImg ? `<img src="${escapeHtml(pl.coverImg)}" alt="">` : svgIcon('i-bookmark', 'icon icon-lg')}
-    </div>
-    <div class="playlist-info">
-      <h3 class="playlist-name">${escapeHtml(pl.name)}</h3>
-      <div class="playlist-count">${list.length} ${pluralTracks(list.length)}</div>
-      <button class="playlist-play-btn" id="plPlayAllBtn" type="button">
-        <svg class="icon icon-sm"><use href="#i-play"/></svg>
-        <span>Слушать плейлист</span>
-      </button>
-    </div>
-  `;
-  state.sectionStack.push({ from: 'library', plId });
-  $('#sectionTitle').textContent = 'Плейлист';
-  const extra = $('#sectionHeaderExtra');
-  extra.innerHTML = '';
-  extra.appendChild(headerExtra);
-  // Переопределяем: показываем шапку плейлиста
-  const titleEl = $('#sectionTitle'); titleEl.style.display = 'none';
-  const backBtn = $('#sectionBackBtn');
-  // Кнопка "Назад"
-  renderTrackList($('#sectionTracksList'), list, 'Плейлист пуст. Добавьте треки.');
-  switchViewInternal('section');
-  // Привязка "Слушать плейлист"
-  const playAll = $('#plPlayAllBtn');
-  if (playAll) playAll.addEventListener('click', () => {
-    if (!list.length) return showToast('Плейлист пуст', 'info');
-    playTrack(list[0], list, 0);
-  });
-  // Удаление треков из плейлиста — добавим кнопку удаления для каждого трека (если это плейлист)
-  $$('#sectionTracksList .track-item').forEach((el) => {
-    const id = el.dataset.trackId;
-    const delBtn = document.createElement('button');
-    delBtn.className = 'delete-btn';
-    delBtn.title = 'Убрать из плейлиста';
-    delBtn.innerHTML = svgIcon('i-trash');
-    delBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      pl.trackIds = pl.trackIds.filter((x) => x !== id);
-      savePlaylists();
-      openPlaylistSection(plId);
-      showToast('Трек убран из плейлиста', 'success');
-    });
-    const actions = el.querySelector('.track-actions');
-    if (actions) actions.appendChild(delBtn);
-  });
+function renderLibraryPlaylists() {
+  renderPlaylistsRow($('#libraryPlaylistsRow'));
 }
-
-function renderPlaylistsRow(container, opts = {}) {
+function renderPlaylistsRow(container) {
   if (!container) return;
   const pls = state.customPlaylists;
-  let html = pls.map((pl) => `
+  let html = `
+    <div class="collection-card" data-pl-create="1" style="min-width: 160px;">
+      <div class="collection-cover">${svgIcon('i-plus')}</div>
+      <div class="collection-info">
+        <div class="collection-name">Создать</div>
+        <div class="collection-count">Новый</div>
+      </div>
+    </div>
+  `;
+  html += pls.map((pl) => `
     <div class="collection-card" data-pl-id="${escapeHtml(pl.id)}">
       <div class="collection-cover" style="background: ${pl.cover || 'linear-gradient(135deg, #8B5CF6, #EC4899)'};">
         ${pl.coverImg ? `<img src="${escapeHtml(pl.coverImg)}" alt="">` : svgIcon('i-bookmark')}
@@ -2310,20 +2607,6 @@ function renderPlaylistsRow(container, opts = {}) {
       </div>
     </div>
   `).join('');
-  if (!pls.length) {
-    html = `<div class="empty-state" style="min-width: 200px;">Нет плейлистов. Создайте первый!</div>`;
-  }
-  if (opts.withCreate) {
-    html = `
-      <div class="collection-card" data-pl-create="1" style="min-width: 180px;">
-        <div class="collection-cover">${svgIcon('i-plus')}</div>
-        <div class="collection-info">
-          <div class="collection-name">Создать плейлист</div>
-          <div class="collection-count">Новый</div>
-        </div>
-      </div>
-    ` + html;
-  }
   container.innerHTML = html;
   container.querySelectorAll('.collection-card').forEach((el) => {
     if (el.dataset.plCreate) {
@@ -2332,13 +2615,6 @@ function renderPlaylistsRow(container, opts = {}) {
       el.addEventListener('click', () => openPlaylistSection(el.dataset.plId));
     }
   });
-}
-
-function renderHomePlaylists() {
-  renderPlaylistsRow($('#homePlaylistsRow'), { withCreate: true });
-}
-function renderLibraryPlaylists() {
-  renderPlaylistsRow($('#libraryPlaylistsRow'), { withCreate: true });
 }
 
 /* ============================================================
@@ -2355,7 +2631,6 @@ function renderTrackList(container, list, emptyText = 'Пока нет трек�
     const isBeat = t.kind === 'beat';
     return `
       <div class="track-item" data-track-id="${escapeHtml(t.id)}">
-        <div class="idx">${i + 1}</div>
         <div class="${coverClass}">${cover}</div>
         <div class="track-meta">
           <div class="track-title">
@@ -2374,9 +2649,6 @@ function renderTrackList(container, list, emptyText = 'Пока нет трек�
           <button class="play-btn" title="Играть">
             <svg class="icon"><use href="#i-play"/></svg>
           </button>
-          ${state.isAdmin ? `<button class="delete-btn" title="Удалить трек">
-            <svg class="icon"><use href="#i-trash"/></svg>
-          </button>` : ''}
         </div>
       </div>
     `;
@@ -2397,50 +2669,14 @@ function renderTrackList(container, list, emptyText = 'Пока нет трек�
     if (favBtn) favBtn.addEventListener('click', async (e) => {
       e.stopPropagation();
       await toggleLike(track);
-      renderAllTracks(); renderRecentTracks(); renderSearchResults(); syncLikeButton(); saveLiked();
+      renderAllTracks(); renderQuickCards(); renderLibraryQuickCards(); syncLikeButton(); saveLiked();
     });
     const addPlBtn = el.querySelector('.addpl-btn');
-    if (addPlBtn) addPlBtn.addEventListener('click', (e) => {
-      e.stopPropagation();
-      openPlaylistPickModal(track);
-    });
-    const delBtn = el.querySelector('.delete-btn');
-    if (delBtn) delBtn.addEventListener('click', async (e) => { e.stopPropagation(); await deleteTrack(track); });
+    if (addPlBtn) addPlBtn.addEventListener('click', (e) => { e.stopPropagation(); openPlaylistPickModal(track); });
   });
 }
 function renderAllTracks() { renderTrackList($('#allTracksList'), state.tracks, 'Пока нет треков. Добавьте первый!'); }
-function renderRecentTracks() {
-  const list = state.recentIds.map((id) => state.tracks.find((t) => t.id === id)).filter(Boolean);
-  renderTrackList($('#recentTracksList'), list, 'Пока ничего не играло.');
-}
 function renderLocalTracks() { renderTrackList($('#localTracksList'), state.localTracks, 'Нет загруженных файлов.'); }
-
-/* ============================================================
-   УДАЛЕНИЕ ТРЕКА (АДМИН)
-   ============================================================ */
-async function deleteTrack(track) {
-  if (!state.isAdmin) return showToast('Только администратор может удалять треки', 'error');
-  if (!track || !track.id) return;
-  if (track.id.startsWith('local_')) {
-    state.localTracks = state.localTracks.filter((t) => t.id !== track.id);
-    renderLocalTracks();
-    showToast('Локальный файл удалён', 'success');
-    return;
-  }
-  const ok = await showConfirmModal('Удалить трек?', `«${track.title || 'Без названия'}» будет удалён для всех пользователей.`, { okText: 'Удалить', cancelText: 'Отмена' });
-  if (!ok) return;
-  try {
-    await remove(ref(db, `music_tracks/${track.id}`));
-    state.tracks = state.tracks.filter((t) => t.id !== track.id);
-    renderAllTracks(); renderRecentTracks(); renderCollections();
-    if (state.music.currentTrack && state.music.currentTrack.id === track.id) {
-      const el = state.audioEl; if (el) { el.pause(); el.src = ''; }
-      state.music.currentTrack = null;
-      $('#miniPlayer').classList.add('hidden');
-    }
-    showToast('Трек удалён', 'success');
-  } catch (err) { showToast('Не удалось удалить: ' + (err.message || err.code), 'error'); }
-}
 
 /* ============================================================
    ЛАЙКИ
@@ -2454,7 +2690,7 @@ async function toggleLike(track) {
   state.playlists.liked = liked;
   saveLiked();
   if (state.user && state.user.uid !== 'guest') {
-    try { await set(ref(db, `users/${uid}/playlists/liked`), liked); } catch (e) { console.warn('like save failed', e); }
+    try { await set(ref(db, `users/${uid}/playlists/liked`), liked); } catch {}
   }
   showToast(isLiked ? 'Убрано из Любимого' : 'Добавлено в Любимое', 'success');
 }
@@ -2491,65 +2727,82 @@ $('#searchInput').addEventListener('input', () => {
 });
 
 /* ============================================================
-   ВОЛНА
+   ВОЛНА — MOOD CHIPS
    ============================================================ */
-function buildWaveChips() {
-  const moodRow = $('#waveMoodChips');
-  if (moodRow) {
-    moodRow.innerHTML = WAVE_MOODS.map((m) => `
-      <button class="wave-chip ${m.key === state.music.waveMood ? 'selected' : ''}" data-mood="${m.key}">
-        ${svgIcon(m.icon)}<span>${m.label}</span>
-      </button>
-    `).join('');
-    moodRow.querySelectorAll('.wave-chip').forEach((el) => {
-      el.addEventListener('click', () => {
-        state.music.waveMood = el.dataset.mood;
-        buildWaveChips();
-        showToast('Настроение: ' + el.textContent.trim(), 'info');
-      });
+function buildWaveMoodChips() {
+  const row = $('#waveMoodChips'); if (!row) return;
+  row.innerHTML = WAVE_MOODS.map((m) => `
+    <button class="wave-chip ${m.key === state.music.waveMood ? 'selected' : ''}" data-mood="${m.key}">
+      ${svgIcon(m.icon)}<span>${m.label}</span>
+    </button>
+  `).join('');
+  row.querySelectorAll('.wave-chip').forEach((el) => {
+    el.addEventListener('click', () => {
+      state.music.waveMood = el.dataset.mood;
+      buildWaveMoodChips();
+      showToast('Настроение: ' + el.textContent.trim(), 'info');
     });
-  }
-  const charRow = $('#waveCharChips');
-  if (charRow) {
-    charRow.innerHTML = WAVE_CHARS.map((c) => `
-      <button class="wave-chip ${c.key === state.music.waveChar ? 'selected' : ''}" data-char="${c.key}">
-        ${svgIcon(c.icon)}<span>${c.label}</span>
-      </button>
-    `).join('');
-    charRow.querySelectorAll('.wave-chip').forEach((el) => {
-      el.addEventListener('click', () => {
-        state.music.waveChar = el.dataset.char;
-        buildWaveChips();
-        showToast('Характер: ' + el.textContent.trim(), 'info');
-      });
-    });
-  }
-}
-function openWaveFullscreen() {
-  state.waveOpen = true;
-  $('#waveFullscreen').classList.add('open');
-  resizeWaveCanvas();
-  startVisualizer();
-  updateScrubberFromAudio();
-  renderMarkers();
-}
-function closeWaveFullscreen() {
-  state.waveOpen = false;
-  $('#waveFullscreen').classList.remove('open');
+  });
 }
 
 /* ============================================================
-   CAR MODE
+   УНИВЕРСАЛЬНЫЙ SECTION VIEW
    ============================================================ */
-function openCarMode() {
-  state.music.carMode = true;
-  $('#carMode').classList.add('open');
-  resizeCarCanvas();
-  startVisualizer();
+function openSectionView(title, list, opts = {}) {
+  state.sectionStack.push({ from: opts.backTarget || 'home' });
+  $('#sectionTitle').textContent = title;
+  $('#sectionTitle').style.display = '';
+  $('#sectionHeaderExtra').innerHTML = '';
+  renderTrackList($('#sectionTracksList'), list, 'Пока пусто.');
+  switchViewInternal('section');
+  highlightActiveTrack();
 }
-function closeCarMode() {
-  state.music.carMode = false;
-  $('#carMode').classList.remove('open');
+
+function openMixSection() {
+  const list = shuffleArray(state.tracks).slice(0, 30);
+  openSectionView('Быстрый микс', list, { backTarget: 'home' });
+}
+function openBeatsSection() {
+  const list = state.tracks.filter((t) => t.kind === 'beat');
+  openSectionView('Биты', list, { backTarget: 'home' });
+}
+function openLikedSection() {
+  const ids = Object.keys(state.playlists.liked || {});
+  const list = state.tracks.filter((t) => ids.includes(t.id));
+  openSectionView('Любимое', list, { backTarget: 'home' });
+}
+
+function openPlaylistSection(plId) {
+  const pl = state.customPlaylists.find((p) => p.id === plId);
+  if (!pl) return;
+  const list = pl.trackIds.map((id) => state.tracks.find((t) => t.id === id) || state.localTracks.find((t) => t.id === id)).filter(Boolean);
+  state.sectionStack.push({ from: 'home', plId });
+  $('#sectionTitle').textContent = 'Плейлист';
+  const extra = $('#sectionHeaderExtra');
+  extra.innerHTML = '';
+  const headerExtra = document.createElement('div');
+  headerExtra.className = 'playlist-header';
+  headerExtra.innerHTML = `
+    <div class="playlist-cover" style="background: ${pl.cover || 'linear-gradient(135deg, #8B5CF6, #EC4899)'};">
+      ${pl.coverImg ? `<img src="${escapeHtml(pl.coverImg)}" alt="">` : svgIcon('i-bookmark', 'icon icon-lg')}
+    </div>
+    <div class="playlist-info">
+      <h3 class="playlist-name">${escapeHtml(pl.name)}</h3>
+      <div class="playlist-count">${list.length} ${pluralTracks(list.length)}</div>
+      <button class="playlist-play-btn" id="plPlayAllBtn" type="button">
+        <svg class="icon icon-sm"><use href="#i-play"/></svg>
+        <span>Слушать</span>
+      </button>
+    </div>
+  `;
+  extra.appendChild(headerExtra);
+  renderTrackList($('#sectionTracksList'), list, 'Плейлист пуст. Добавьте треки.');
+  switchViewInternal('section');
+  const playAll = $('#plPlayAllBtn');
+  if (playAll) playAll.addEventListener('click', () => {
+    if (!list.length) return showToast('Плейлист пуст', 'info');
+    playTrack(list[0], list, 0);
+  });
 }
 
 /* ============================================================
@@ -2572,7 +2825,7 @@ function renderThemeGrid() {
   grid.querySelectorAll('.theme-card').forEach((el) => {
     el.addEventListener('click', async () => {
       const key = el.dataset.themeKey;
-      applyTheme(key);
+      applyTheme(key); saveTheme(key);
       if (state.user && state.user.uid !== 'guest') {
         try { await set(ref(db, `users/${state.user.uid}/theme`), key); } catch {}
       }
@@ -2583,7 +2836,7 @@ function renderThemeGrid() {
 $('#themeToggleBtn').addEventListener('click', () => {
   const idx = THEMES.findIndex((t) => t.key === state.theme);
   const next = THEMES[(idx + 1) % THEMES.length];
-  applyTheme(next.key);
+  applyTheme(next.key); saveTheme(next.key);
   if (state.user && state.user.uid !== 'guest') set(ref(db, `users/${state.user.uid}/theme`), next.key).catch(() => {});
 });
 
@@ -2630,11 +2883,64 @@ function applyEQGains(gains) {
 }
 
 /* ============================================================
-   СТИЛЬ ВОЛНЫ
+   АДМИН-ПАНЕЛЬ
    ============================================================ */
-function renderWaveStyleRow() {
-  $$('#waveStyleRow .style-btn').forEach((b) => {
-    b.classList.toggle('active', b.dataset.style === state.music.waveStyle);
+function renderAdminPanel() {
+  const box = $('#adminPanelContent'); if (!box) return;
+  if (!state.isAdmin) {
+    box.innerHTML = `<div class="empty-state">Доступно только администратору @dinilive</div>`;
+    return;
+  }
+  box.innerHTML = `
+    <button class="upload-btn" id="adminAddBtn" type="button">
+      <svg class="icon"><use href="#i-plus"/></svg>
+      <span>Добавить трек</span>
+    </button>
+    <div class="admin-list" id="adminTrackList"></div>
+  `;
+  const addBtn = $('#adminAddBtn');
+  if (addBtn) addBtn.addEventListener('click', () => $('#addTrackScreen').classList.add('open'));
+  renderAdminTrackList();
+}
+function renderAdminTrackList() {
+  const box = $('#adminTrackList'); if (!box) return;
+  if (!state.tracks.length) { box.innerHTML = `<div class="empty-state">Нет треков</div>`; return; }
+  box.innerHTML = state.tracks.map((t) => {
+    const cover = t.cover ? `<img src="${escapeHtml(t.cover)}" alt="">` : svgIcon('i-note');
+    const coverClass = t.cover ? 'admin-track-cover' : `admin-track-cover ${gradientForTrack(t)}`;
+    return `
+      <div class="admin-track-row" data-track-id="${escapeHtml(t.id)}">
+        <div class="${coverClass}">${cover}</div>
+        <div class="admin-track-meta">
+          <div class="admin-track-title">${escapeHtml(t.title || 'Без названия')}</div>
+          <div class="admin-track-artist">${escapeHtml(t.artist || '—')}</div>
+        </div>
+        <button class="admin-track-del" data-del-id="${escapeHtml(t.id)}" type="button">
+          <svg class="icon icon-sm"><use href="#i-trash"/></svg>
+          <span>Удалить</span>
+        </button>
+      </div>
+    `;
+  }).join('');
+  box.querySelectorAll('.admin-track-del').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const id = btn.dataset.delId;
+      const track = state.tracks.find((t) => t.id === id);
+      if (!track) return;
+      const ok = await showConfirmModal('Удалить трек?', `«${track.title || 'Без названия'}» будет удалён.`, { okText: 'Удалить', cancelText: 'Отмена' });
+      if (!ok) return;
+      try {
+        await remove(ref(db, `music_tracks/${id}`));
+        state.tracks = state.tracks.filter((t) => t.id !== id);
+        renderAllTracks(); renderQuickCards(); renderAdminTrackList();
+        if (state.music.currentTrack && state.music.currentTrack.id === id) {
+          const el = state.audioEl; if (el) { el.pause(); el.src = ''; }
+          state.music.currentTrack = null;
+          $('#miniPlayer').classList.add('hidden');
+        }
+        showToast('Трек удалён', 'success');
+      } catch (err) { showToast('Ошибка: ' + (err.message || err.code), 'error'); }
+    });
   });
 }
 
@@ -2662,40 +2968,38 @@ $('#pmLogoutBtn').addEventListener('click', async () => {
   try { await signOut(auth); } catch {}
   $('#profileModal').classList.add('hidden');
 });
-$('#pmDeleteBtn').addEventListener('click', async () => {
-  if (state.guest) return showToast('В гостевом режиме аккаунт удалить нельзя', 'info');
-  const ok = await showConfirmModal('Удалить аккаунт?', 'Это действие необратимо. Все ваши данные будут удалены.', { okText: 'Удалить', cancelText: 'Отмена' });
-  if (!ok) return;
-  try {
-    const u = auth.currentUser; if (!u) return;
-    await remove(ref(db, `users/${u.uid}`));
-    await remove(ref(db, `usernames/${state.user.username}`));
-    await deleteUser(u);
-    showToast('Аккаунт удалён', 'success');
-    $('#profileModal').classList.add('hidden');
-  } catch (err) { showToast('Не удалось удалить: ' + (err.message || err.code), 'error'); }
-});
 
 /* ============================================================
-   НАВИГАЦИЯ
+   НАВИГАЦИЯ — ОПТИМИЗИРОВАННАЯ
    ============================================================ */
 const VIEWS = ['home', 'search', 'wave', 'library', 'settings', 'section'];
 function switchViewInternal(view) {
+  state.currentView = view;
   VIEWS.forEach((v) => {
     const el = $('#view' + v.charAt(0).toUpperCase() + v.slice(1));
     if (el) el.classList.toggle('hidden', v !== view);
   });
   $$('.nav-btn').forEach((b) => b.classList.toggle('active', b.dataset.nav === view));
-  if (view !== 'section') {
-    const t = $('#sectionTitle'); if (t) t.style.display = '';
+
+  // Волна: управление rAF
+  const wasWave = state.waveVisible;
+  state.waveVisible = (view === 'wave');
+  if (state.waveVisible) {
+    // При открытии Волны — пересчёт размера canvas и запуск rAF (если музыка играет)
+    requestAnimationFrame(resizeWaveCanvas);
+    if (state.music.playing) startRaf();
+    else startRaf(); // всё равно запустим, чтобы показать статичную волну
+  } else if (wasWave) {
+    // При уходе с Волны — останавливаем rAF
+    stopRaf();
   }
+
   $('#appScroll').scrollTop = 0;
-  if (view === 'home') { updateGreeting(); renderHomePlaylists(); }
-  if (view === 'wave') setTimeout(resizeWavePreviewCanvas, 50);
-  if (view === 'library') renderLibraryPlaylists();
+  if (view === 'home') { updateGreeting(); renderQuickCards(); renderHomePlaylists(); }
+  if (view === 'library') { renderLibraryQuickCards(); renderLibraryPlaylists(); }
+  if (view === 'settings') renderAdminPanel();
 }
 function switchView(view) {
-  // Если уходим из section — очищаем стек
   if (view !== 'section') state.sectionStack = [];
   switchViewInternal(view);
 }
@@ -2715,7 +3019,7 @@ function updateGreeting() {
   else if (h < 18) g = 'Добрый день';
   $('#homeGreeting').textContent = g;
   const name = (state.user && (state.user.displayName || state.user.username)) || '';
-  $('#homeSub').textContent = name ? `${name}, что послушаем сегодня?` : 'Что послушаем сегодня?';
+  $('#homeSub').textContent = name ? `${name}, что послушаем?` : 'Что послушаем сегодня?';
 }
 
 /* ============================================================
@@ -2726,51 +3030,46 @@ $('#miniLikeBtn').addEventListener('click', async (e) => {
   e.stopPropagation();
   if (state.music.currentTrack) { await toggleLike(state.music.currentTrack); syncLikeButton(); renderAllTracks(); }
 });
-$('#miniPlayer').addEventListener('click', () => { if (state.music.currentTrack) openWaveFullscreen(); });
+$('#miniPlayer').addEventListener('click', () => { if (state.music.currentTrack) switchView('wave'); });
 
-$('#waveLaunchBtn').addEventListener('click', () => {
-  openWaveFullscreen();
-  if (!state.music.currentTrack && state.tracks.length) playTrack(state.tracks[0], state.tracks, 0);
-});
-$('#wfCloseBtn').addEventListener('click', closeWaveFullscreen);
-$('#wfMoreBtn').addEventListener('click', () => { closeWaveFullscreen(); switchView('settings'); });
-$('#wfPlayBtn').addEventListener('click', togglePlay);
-$('#wfNextBtn').addEventListener('click', playNext);
-$('#wfPrevBtn').addEventListener('click', playPrev);
-$('#wfShuffleBtn').addEventListener('click', () => {
+$('#wavePlayBtn').addEventListener('click', togglePlay);
+$('#waveNextBtn').addEventListener('click', playNext);
+$('#wavePrevBtn').addEventListener('click', playPrev);
+$('#waveShuffleBtn').addEventListener('click', () => {
   state.music.shuffle = !state.music.shuffle;
-  $('#wfShuffleBtn').classList.toggle('active', state.music.shuffle);
-  showToast(state.music.shuffle ? 'Перемешивание включено' : 'Перемешивание выключено', 'info');
+  $('#waveShuffleBtn').classList.toggle('active', state.music.shuffle);
+  showToast(state.music.shuffle ? 'Перемешивание вкл' : 'Перемешивание выкл', 'info');
 });
-$('#wfRepeatBtn').addEventListener('click', () => {
+$('#waveRepeatBtn').addEventListener('click', () => {
   state.music.repeat = !state.music.repeat;
-  $('#wfRepeatBtn').classList.toggle('active', state.music.repeat);
-  showToast(state.music.repeat ? 'Повтор включён' : 'Повтор выключен', 'info');
+  $('#waveRepeatBtn').classList.toggle('active', state.music.repeat);
+  showToast(state.music.repeat ? 'Повтор вкл' : 'Повтор выкл', 'info');
 });
-$('#wfAddMarkerBtn').addEventListener('click', addMarkerAtCurrent);
-
-$('#wfCarBtn').addEventListener('click', openCarMode);
-$('#carExitBtn').addEventListener('click', closeCarMode);
-$('#carPlayBtn').addEventListener('click', togglePlay);
-$('#carNextBtn').addEventListener('click', playNext);
-$('#carPrevBtn').addEventListener('click', playPrev);
 
 /* ============================================================
-   ЭФФЕКТЫ ГОЛОСА UI
+   ЭФФЕКТЫ UI
    ============================================================ */
 $$('.fx-btn').forEach((btn) => {
-  btn.addEventListener('click', () => { applyFx(btn.dataset.fx); showToast('Эффект: ' + btn.textContent.trim(), 'success'); });
-});
-$$('.wf-fx-btn').forEach((btn) => {
   btn.addEventListener('click', () => { applyFx(btn.dataset.fx); showToast('Эффект: ' + btn.textContent.trim(), 'success'); });
 });
 $('#speedSlider').addEventListener('input', (e) => setPlaybackRate(parseFloat(e.target.value)));
 
 /* ============================================================
-   НАСТРОЙКИ — ПРИВЯЗКИ
+   НАСТРОЙКИ — ТАБЫ И ПРИВЯЗКИ
    ============================================================ */
+$$('.settings-tab').forEach((tab) => {
+  tab.addEventListener('click', () => {
+    $$('.settings-tab').forEach((t) => t.classList.remove('active'));
+    tab.classList.add('active');
+    const key = tab.dataset.stab;
+    $$('.settings-panel').forEach((p) => p.classList.add('hidden'));
+    const panel = $('#panel' + key.charAt(0).toUpperCase() + key.slice(1));
+    if (panel) panel.classList.remove('hidden');
+    if (key === 'admin') renderAdminPanel();
+  });
+});
+
 function bindSettings() {
-  // Чувствительность баса
   const bs = $('#bassSensSlider');
   if (bs) {
     bs.addEventListener('input', () => {
@@ -2778,51 +3077,6 @@ function bindSettings() {
       $('#bassSensValue').textContent = state.music.bassSensitivity.toFixed(2);
     });
   }
-  // Стиль волны
-  $$('#waveStyleRow .style-btn').forEach((b) => {
-    b.addEventListener('click', () => {
-      state.music.waveStyle = b.dataset.style;
-      renderWaveStyleRow();
-      showToast('Стиль волны: ' + b.textContent.trim(), 'success');
-    });
-  });
-  // Таймер сна
-  $$('#sleepTimerRow .timer-btn').forEach((b) => {
-    b.addEventListener('click', () => {
-      const min = Number(b.dataset.min);
-      setSleepTimer(min);
-      $$('#sleepTimerRow .timer-btn').forEach((x) => x.classList.toggle('active', x === b));
-    });
-  });
-}
-
-function setSleepTimer(min) {
-  if (state.music.sleepTimerInterval) { clearInterval(state.music.sleepTimerInterval); state.music.sleepTimerInterval = null; }
-  if (min === 0) {
-    state.music.sleepTimerEnd = null;
-    $('#sleepTimerStatus').textContent = '';
-    return;
-  }
-  const end = Date.now() + min * 60 * 1000;
-  state.music.sleepTimerEnd = end;
-  const tick = () => {
-    const left = state.music.sleepTimerEnd - Date.now();
-    if (left <= 0) {
-      clearInterval(state.music.sleepTimerInterval);
-      state.music.sleepTimerInterval = null;
-      state.music.sleepTimerEnd = null;
-      $('#sleepTimerStatus').textContent = 'Таймер сработал — музыка остановлена';
-      if (state.audioEl) state.audioEl.pause();
-      showToast('Таймер сна: музыка остановлена', 'info');
-      return;
-    }
-    const s = Math.ceil(left / 1000);
-    const m = Math.floor(s / 60);
-    const r = s % 60;
-    $('#sleepTimerStatus').textContent = `Осталось: ${m}:${String(r).padStart(2, '0')}`;
-  };
-  tick();
-  state.music.sleepTimerInterval = setInterval(tick, 1000);
 }
 
 /* ============================================================
@@ -2842,7 +3096,6 @@ function renderPlaylistCoverPicker() {
     });
   });
 }
-
 function openPlaylistModal() {
   $('#plNameInput').value = '';
   plSelectedCover = PLAYLIST_COVERS[0];
@@ -2850,6 +3103,7 @@ function openPlaylistModal() {
   $('#playlistModal').classList.remove('hidden');
   setTimeout(() => $('#plNameInput').focus(), 50);
 }
+$('#createPlaylistBtnLib').addEventListener('click', openPlaylistModal);
 $('#plCancelBtn').addEventListener('click', () => $('#playlistModal').classList.add('hidden'));
 $('#plCreateBtn').addEventListener('click', () => {
   const name = $('#plNameInput').value.trim();
@@ -2862,9 +3116,7 @@ $('#plCreateBtn').addEventListener('click', () => {
   showToast('Плейлист создан', 'success');
 });
 
-let plPickTrack = null;
 function openPlaylistPickModal(track) {
-  plPickTrack = track;
   const list = $('#plPickList');
   if (!state.customPlaylists.length) {
     list.innerHTML = `<div class="empty-state">Нет плейлистов. Создайте первый!</div>`;
@@ -2879,9 +3131,8 @@ function openPlaylistPickModal(track) {
       el.addEventListener('click', () => {
         const pl = state.customPlaylists.find((p) => p.id === el.dataset.plId);
         if (!pl) return;
-        if (pl.trackIds.includes(track.id)) {
-          showToast('Трек уже в плейлисте', 'info');
-        } else {
+        if (pl.trackIds.includes(track.id)) showToast('Уже в плейлисте', 'info');
+        else {
           pl.trackIds.push(track.id);
           savePlaylists();
           showToast('Добавлено в «' + pl.name + '»', 'success');
@@ -2897,12 +3148,12 @@ $('#plPickCreateBtn').addEventListener('click', () => {
   $('#playlistPickModal').classList.add('hidden');
   openPlaylistModal();
 });
-$('#playlistPickModal').addEventListener('click', (e) => {
-  if (e.target === $('#playlistPickModal')) $('#playlistPickModal').classList.add('hidden');
-});
-$('#playlistModal').addEventListener('click', (e) => {
-  if (e.target === $('#playlistModal')) $('#playlistModal').classList.add('hidden');
-});
+$('#playlistPickModal').addEventListener('click', (e) => { if (e.target === $('#playlistPickModal')) $('#playlistPickModal').classList.add('hidden'); });
+$('#playlistModal').addEventListener('click', (e) => { if (e.target === $('#playlistModal')) $('#playlistModal').classList.add('hidden'); });
+
+function bindModals() {
+  // Escape-обработчики уже навешаны выше
+}
 
 /* ============================================================
    ЗАГРУЗКА ЛОКАЛЬНЫХ ФАЙЛОВ
@@ -2923,7 +3174,6 @@ $('#localFileInput').addEventListener('change', (e) => {
 /* ============================================================
    ДОБАВЛЕНИЕ ТРЕКА / БИТА (АДМИН)
    ============================================================ */
-$('#adminAddTrackBtn').addEventListener('click', () => $('#addTrackScreen').classList.add('open'));
 $('#atCloseBtn').addEventListener('click', () => $('#addTrackScreen').classList.remove('open'));
 let atCoverData = null;
 let atAudioFile = null;
@@ -2976,7 +3226,7 @@ $$('.at-tab[data-kind]').forEach((tab) => {
   });
 });
 $('#atPublishBtn').addEventListener('click', async () => {
-  if (!state.isAdmin) return showAtError('Только администратор может добавлять треки');
+  if (!state.isAdmin) return showAtError('Только администратор');
   const title = $('#atTitle').value.trim();
   const artist = $('#atArtist').value.trim();
   const genre = $('#atGenre').value;
@@ -2987,10 +3237,10 @@ $('#atPublishBtn').addEventListener('click', async () => {
   let audioUrl = null;
   if (urlMode === 'url') {
     audioUrl = $('#atAudioUrl').value.trim();
-    if (!audioUrl) return showAtError('Вставьте ссылку на MP3');
+    if (!audioUrl) return showAtError('Вставьте ссылку');
   } else {
-    if (!atAudioFile) return showAtError('Выберите аудиофайл');
-    if (atAudioFile.size > 6 * 1024 * 1024) return showAtError('Файл больше 6 МБ — используйте ссылку');
+    if (!atAudioFile) return showAtError('Выберите файл');
+    if (atAudioFile.size > 6 * 1024 * 1024) return showAtError('Файл > 6 МБ — используйте ссылку');
     audioUrl = await fileToDataUrl(atAudioFile);
   }
   const id = push(ref(db, 'music_tracks')).key;
@@ -3009,15 +3259,15 @@ $('#atPublishBtn').addEventListener('click', async () => {
     $('#addTrackScreen').classList.remove('open');
     resetAddTrackForm();
     await loadTracks();
-    renderAllTracks(); renderCollections();
-  } catch (err) { showAtError('Ошибка публикации: ' + (err.message || err.code)); }
+    renderAllTracks(); renderQuickCards(); renderAdminTrackList();
+  } catch (err) { showAtError('Ошибка: ' + (err.message || err.code)); }
 });
 function resetAddTrackForm() {
   atCoverData = null; atAudioFile = null; atKind = 'track';
   $('#atTitle').value = ''; $('#atArtist').value = ''; $('#atBpm').value = ''; $('#atAudioUrl').value = '';
   $('#atCoverPreview').innerHTML = svgIcon('i-image', 'icon icon-lg');
   $('#atAudioDrop').classList.remove('has-file');
-  $('#atAudioFileName').textContent = 'Нажмите, чтобы выбрать файл';
+  $('#atAudioFileName').textContent = 'Выбрать файл';
   $('#atAudioInfo').classList.add('hidden');
   $('#atBeatFields').classList.add('hidden');
   $$('.at-tab[data-kind]').forEach((t) => t.classList.toggle('active', t.dataset.kind === 'track'));
@@ -3025,7 +3275,7 @@ function resetAddTrackForm() {
 }
 function showAtError(msg) {
   const el = $('#atError'); el.textContent = msg; el.classList.remove('hidden');
-  setTimeout(() => el.classList.add('hidden'), 4000);
+  setTimeout(() => el.classList.add('hidden'), 3500);
 }
 function fileToDataUrl(file) {
   return new Promise((resolve, reject) => {
@@ -3040,8 +3290,7 @@ function fileToDataUrl(file) {
    СТАРТ
    ============================================================ */
 showAuthScreen();
-setTimeout(initWaveCanvas, 100);
-setTimeout(() => { renderPlaylistCoverPicker(); bindSettings(); bindModals(); }, 200);
+setTimeout(() => { initWaveCanvas(); bindSettings(); bindModals(); }, 100);
 </script>
 </body>
 </html>
